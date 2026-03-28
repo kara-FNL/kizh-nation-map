@@ -22,10 +22,7 @@
 
     .main { display: flex; flex: 1; overflow: hidden; }
 
-    .sidebar {
-      width: 290px; background: #1e1408; border-right: 2px solid #4a2c0a;
-      overflow-y: auto; flex-shrink: 0; display: flex; flex-direction: column;
-    }
+    .sidebar { width: 290px; background: #1e1408; border-right: 2px solid #4a2c0a; overflow-y: auto; flex-shrink: 0; display: flex; flex-direction: column; }
     .sidebar-section { padding: 12px 14px; border-bottom: 1px solid #3a2008; }
     .sidebar-section h3 { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 1.5px; color: #c8862a; margin-bottom: 8px; font-family: sans-serif; }
     .sidebar-section p { font-size: 0.76rem; color: #d4b896; line-height: 1.6; }
@@ -42,7 +39,7 @@
     #map { flex: 1; z-index: 1; }
 
     .popup-title { font-size: 0.95rem; font-weight: bold; color: #c8862a; margin-bottom: 5px; font-family: 'Georgia', serif; }
-    .popup-body { font-size: 0.8rem; color: #d4b896; line-height: 1.5; font-family: sans-serif; max-width: 260px; }
+    .popup-body { font-size: 0.8rem; color: #d4b896; line-height: 1.5; font-family: sans-serif; max-width: 270px; }
     .popup-tag { display: inline-block; margin-top: 5px; padding: 2px 7px; background: #4a2c0a; border-radius: 10px; font-size: 0.65rem; color: #c8862a; font-family: sans-serif; text-transform: uppercase; letter-spacing: 0.5px; }
 
     .kizh-popup .leaflet-popup-content-wrapper { background: #2c1a06; border: 2px solid #c8862a; border-radius: 8px; color: #f5e6c8; }
@@ -63,15 +60,14 @@
   <img src="kizh-logo.jpg" alt="Kizh Nation Logo" class="logo" onerror="this.style.display='none'">
   <h1>
     Gabrieleno Band of Mission Indians – Kizh Nation
-    <span>Ancestral Territory &amp; Cultural Resource Map | For CEQA / Section 106 Consultation</span>
+    <span>Ancestral Territory &amp; Cultural Resource Map &nbsp;|&nbsp; For CEQA / Section 106 Consultation</span>
   </h1>
 </header>
 
 <div class="main">
   <div class="sidebar">
-
     <div class="sidebar-section">
-      <p>The Kizh Nation has inhabited the Los Angeles Basin since time immemorial. This map documents our ancestral territory, village sites, sacred places, and active cultural resource stewardship.</p>
+      <p>The Kizh Nation has inhabited the Los Angeles Basin since time immemorial. This map documents our ancestral territory, historical village sites, sacred places, and active cultural resource stewardship throughout the region.</p>
     </div>
 
     <div class="sidebar-section">
@@ -82,11 +78,15 @@
       </div>
       <div class="layer-control">
         <input type="checkbox" id="chk-villages" checked>
-        <label for="chk-villages"><span class="layer-swatch" style="background:#8B4513;"></span>Historical Village Sites</label>
+        <label for="chk-villages"><span class="layer-swatch" style="background:#8B4513;"></span>Historical Villages (Johnson / Portolá)</label>
+      </div>
+      <div class="layer-control">
+        <input type="checkbox" id="chk-sg-detail">
+        <label for="chk-sg-detail"><span class="layer-swatch" style="background:#cd853f;"></span>San Gabriel Valley Villages (Detail)</label>
       </div>
       <div class="layer-control">
         <input type="checkbox" id="chk-rancherias">
-        <label for="chk-rancherias"><span class="layer-swatch" style="background:#a0522d;"></span>San Gabriel Mission Rancherias</label>
+        <label for="chk-rancherias"><span class="layer-swatch" style="background:#a0522d;"></span>Mission Rancherias (1909 Appendix)</label>
       </div>
       <div class="layer-control">
         <input type="checkbox" id="chk-sacred" checked>
@@ -112,7 +112,7 @@
 
     <div class="sidebar-section">
       <h3>Sources</h3>
-      <p style="font-size:0.7rem;">Village data: Bernice Johnston, <em>California's Gabrieleno Indians</em>; Johnston 1778 map; 1909 San Gabriel Mission Rancheria Appendix; Portolá Expedition records.</p>
+      <p style="font-size:0.7rem;">Johnson, Bernice (1962), <em>The Gabrielino Indians at the Time of the Portolá Expedition</em>; Bean &amp; Smith (1978), Handbook of North American Indians Vol. 8 (Smithsonian); 1909 San Gabriel Mission Rancheria Appendix; Portolá Expedition records.</p>
     </div>
 
     <div class="sidebar-section">
@@ -121,7 +121,7 @@
         <strong>Chairman Andrew Salas</strong><br>
         <a href="mailto:chairman@gabrielenoindians.org">chairman@gabrielenoindians.org</a><br><br>
         <strong>General Counsel</strong><br>
-        Kara E. Grant, Esq.<br>
+        Kara E. Grant, Esq. &nbsp;|&nbsp; KGL, PC<br>
         <a href="mailto:kara@grant-law.net">kara@grant-law.net</a><br>
         (714) 321-7472<br><br>
         <a href="https://gabrielenoindians.org" target="_blank">gabrielenoindians.org</a>
@@ -129,9 +129,8 @@
     </div>
 
     <div class="sidebar-section">
-      <p style="font-size:0.68rem;color:#7a5c3a;font-family:sans-serif;">For use in AB 52, SB 18, AB 130, Section 106 NHPA consultation. Data continuously updated.</p>
+      <p style="font-size:0.68rem;color:#7a5c3a;font-family:sans-serif;">For use in AB 52, SB 18, AB 130, Section 106 NHPA, and related tribal consultations. Data continuously updated. Contact General Counsel to add project-specific data.</p>
     </div>
-
   </div>
 
   <div id="map"></div>
@@ -145,212 +144,178 @@
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-// ============================================================
-// MAP INIT
-// ============================================================
+
 const map = L.map('map', { center: [34.05, -118.25], zoom: 9 });
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
   attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
   maxZoom: 19
 }).addTo(map);
 
-function makePopup(title, body, tag) {
-  return `<div class="popup-title">${title}</div><div class="popup-body">${body}</div>${tag ? `<div><span class="popup-tag">${tag}</span></div>` : ''}`;
+function p(title, body, tag) {
+  return `<div class="popup-title">${title}</div><div class="popup-body">${body}</div>${tag?`<div><span class="popup-tag">${tag}</span></div>`:''}`;
 }
 
-// ============================================================
-// LAYER 1: TRADITIONAL TERRITORY
-// ============================================================
-const mainlandCoords = [
-  [34.035,-118.780],[34.110,-118.600],[34.300,-118.650],[34.380,-118.450],
-  [34.420,-118.200],[34.390,-117.900],[34.300,-117.650],[34.070,-117.300],
-  [33.780,-117.250],[33.620,-117.680],[33.450,-117.720],[33.430,-118.000],
-  [33.620,-118.050],[33.770,-118.200],[33.750,-118.400],[33.870,-118.410],
-  [34.035,-118.780]
+// ── TERRITORY ──────────────────────────────────────────────
+// Based on Bean & Smith 1978 Smithsonian map — confirmed territory
+const mainCoords = [
+  [34.420,-118.650],[34.480,-118.400],[34.420,-118.150],[34.390,-117.900],
+  [34.300,-117.550],[34.070,-117.250],[33.900,-117.300],[33.730,-117.230],
+  [33.580,-117.650],[33.430,-117.720],[33.430,-118.000],[33.580,-118.100],
+  [33.740,-118.260],[33.750,-118.420],[33.870,-118.410],[34.000,-118.530],
+  [34.035,-118.780],[34.200,-118.800],[34.420,-118.650]
 ];
-const catalinaCoords = [[33.480,-118.600],[33.530,-118.480],[33.450,-118.380],[33.390,-118.470],[33.350,-118.570],[33.400,-118.640],[33.480,-118.600]];
+const ts = {color:'#c8862a',weight:2.5,opacity:0.9,fillColor:'#c8862a',fillOpacity:0.12,dashArray:'6,4'};
+const tMain = L.polygon(mainCoords,ts).bindPopup(p('Kizh Nation Traditional Territory','The traditional ancestral territory of the Gabrieleno Band of Mission Indians – Kizh Nation. Based on Bean &amp; Smith (1978) Smithsonian Handbook of North American Indians, Vol. 8. Encompasses the Los Angeles Basin, San Fernando Valley, San Gabriel Valley, portions of the Inland Empire, the Southern California coast, and the Channel Islands including Catalina (Pimu) and San Nicolas Island.','Source: Bean &amp; Smith 1978 / Smithsonian'),{className:'kizh-popup'});
+const tCat = L.polygon([[33.480,-118.600],[33.530,-118.480],[33.450,-118.380],[33.390,-118.470],[33.350,-118.570],[33.400,-118.640],[33.480,-118.600]],ts).bindPopup(p('Pimu (Santa Catalina Island)','Known as Pimu in the Kizh language. A major site of Kizh habitation, trade, and ceremony. Confirmed Kizh territory in multiple historical and ethnographic sources.','Kizh Island Territory'),{className:'kizh-popup'});
+const tSN = L.circle([33.243,-119.506],{radius:5500,...ts}).bindPopup(p('San Nicolas Island','Within Kizh traditional territory. Home of the historical "Lone Woman of San Nicolas Island," whose people were Kizh-related.','Kizh Island Territory'),{className:'kizh-popup'});
+const tSC = L.circle([32.905,-118.488],{radius:4500,...ts}).bindPopup(p('San Clemente Island','Within the range of Kizh maritime territory and activity.','Kizh Island Territory'),{className:'kizh-popup'});
+const territoryGroup = L.layerGroup([tMain,tCat,tSN,tSC]);
 
-const territoryStyle = { color:'#c8862a', weight:2.5, opacity:0.9, fillColor:'#c8862a', fillOpacity:0.12, dashArray:'6,4' };
-const t1 = L.polygon(mainlandCoords, territoryStyle).bindPopup(makePopup('Kizh Nation Traditional Territory','The traditional ancestral territory of the Gabrieleno Band of Mission Indians – Kizh Nation encompassing the Los Angeles Basin, coastal areas, San Gabriel/San Bernardino mountain foothills, and the Channel Islands.','Traditional Territory'),{className:'kizh-popup'});
-const t2 = L.polygon(catalinaCoords, territoryStyle).bindPopup(makePopup('Pimu (Santa Catalina Island)','Known as Pimu in the Kizh language. An important site for trade, ceremony, and habitation. Part of the traditional Kizh homeland.','Kizh Island Territory'),{className:'kizh-popup'});
-const t3 = L.circle([33.243,-119.506],{radius:5000,...territoryStyle}).bindPopup(makePopup('San Nicolas Island','Within the traditional territory of the Kizh Nation. Associated with the historical Lone Woman of San Nicolas Island.','Kizh Island Territory'),{className:'kizh-popup'});
-const t4 = L.circle([32.905,-118.488],{radius:4000,...territoryStyle}).bindPopup(makePopup('San Clemente Island','The southernmost of the Channel Islands within the range of Kizh maritime activity and territory.','Kizh Island Territory'),{className:'kizh-popup'});
-const territoryGroup = L.layerGroup([t1,t2,t3,t4]);
+// ── VILLAGE ICONS ──────────────────────────────────────────
+const vi = L.divIcon({className:'',html:'<div style="width:11px;height:11px;background:#8B4513;border:2px solid #f5e6c8;border-radius:50%;box-shadow:0 0 5px rgba(139,69,19,0.9);"></div>',iconSize:[11,11],iconAnchor:[5,5]});
+const viD = L.divIcon({className:'',html:'<div style="width:9px;height:9px;background:#cd853f;border:2px solid #f5e6c8;border-radius:50%;box-shadow:0 0 4px rgba(205,133,63,0.9);"></div>',iconSize:[9,9],iconAnchor:[4,4]});
 
-// ============================================================
-// LAYER 2: VILLAGE SITES (from Johnston map + Portolá records)
-// ============================================================
-const villageIcon = L.divIcon({
-  className:'',
-  html:'<div style="width:12px;height:12px;background:#8B4513;border:2px solid #f5e6c8;border-radius:50%;box-shadow:0 0 5px rgba(139,69,19,0.9);"></div>',
-  iconSize:[12,12], iconAnchor:[6,6]
-});
-
+// ── MAIN VILLAGE LAYER (Johnson / Portolá map) ──────────────
 const villages = [
-  { name:'Yangna (Yaanga)', coords:[34.052,-118.245], desc:'The principal Kizh village — located near the confluence of the Los Angeles River at the site of present-day downtown Los Angeles. A major political, cultural, and trading center of Kizh life. The name "Los Angeles" derives from the Spanish name for this settlement area.' },
-  { name:'Kuruvungna', coords:[34.059,-118.446], desc:'A significant Kizh village near present-day West Los Angeles / UCLA campus. Site of a sacred spring and ceremonial gathering place. The spring still exists today on the grounds of University High School.' },
-  { name:'Tibahangna', coords:[33.771,-118.197], desc:'A major Kizh coastal village in the area of present-day Long Beach and San Pedro. Important site for fishing, maritime trade, and coastal activity.' },
-  { name:'Hahamongna', coords:[34.218,-118.156], desc:'A Kizh village in the Arroyo Seco / Pasadena foothills area, at the base of the San Gabriel Mountains. The name Hahamongna means "flowing waters, fruitful valley" in the Kizh language.' },
-  { name:'Kukamongna', coords:[34.106,-117.593], desc:'A Kizh village in the area of present-day Rancho Cucamonga, in the eastern portion of the traditional territory at the base of the San Gabriel Mountains.' },
-  { name:'Cahuenga', coords:[34.133,-118.338], desc:'A Kizh village in the Cahuenga Pass area of the Santa Monica Mountains, between the San Fernando Valley and the Los Angeles Basin.' },
-  { name:'Topanga', coords:[34.094,-118.601], desc:'A Kizh village in the Topanga Canyon area. The name Topanga (Tobischanga) appears in historical records and the 1909 San Gabriel Mission rancheria list.' },
-  { name:'Pubugna', coords:[33.786,-118.118], desc:'A Kizh coastal village in the area near present-day Seal Beach / Alamitos Bay. An important site on the southern coast of the traditional territory.' },
-  { name:'Suangna', coords:[33.736,-118.298], desc:'A Kizh village in the coastal area near Redondo Beach / Torrance, along the southern portion of the traditional territory.' },
-  { name:'Ahwiingna (Awingna)', coords:[34.038,-118.781], desc:'A Kizh village in the Malibu area along the western coast of the traditional territory.' },
-  { name:'Hutukngna', coords:[33.744,-118.388], desc:'A Kizh village on the Palos Verdes Peninsula, an important coastal site with connections to maritime trade and ceremony.' },
-  { name:'Isthmus / Pimu\'gna (Catalina)', coords:[33.444,-118.497], desc:'The principal Kizh settlement at the Isthmus of Catalina Island (Pimu), used for habitation, ceremony, and as a hub for inter-island and coastal trade.' },
-  { name:'Toypurina Village Area', coords:[34.069,-117.983], desc:'Home area of Toypurina, the revered Kizh spiritual leader and medicine woman who led the 1785 resistance against the Spanish mission. A figure of central cultural and historical significance to the Kizh Nation.' },
-  { name:'Engva (Engvangna)', coords:[33.987,-118.463], desc:'A Kizh village near the coast in the Santa Monica area.' },
-  { name:'Chowigna', coords:[34.177,-118.452], desc:'A Kizh village in the San Fernando Valley area.' },
-  { name:'Sibagna', coords:[34.081,-118.013], desc:'A Kizh village in the San Gabriel Valley area near the mission.' },
-  { name:'Pimungna', coords:[33.819,-118.371], desc:'A Kizh village in the coastal area near present-day El Segundo / Manhattan Beach.' },
-  { name:'Ashuukshanga', coords:[34.073,-118.307], desc:'A Kizh village in the central Los Angeles area.' },
-  { name:'Sonowengna', coords:[34.276,-118.439], desc:'A Kizh village in the northern San Fernando Valley area.' },
-  { name:'Wenot', coords:[34.193,-118.541], desc:'A Kizh village in the western San Fernando Valley / Chatsworth area.' },
-  { name:'Mohoyngna', coords:[34.161,-118.714], desc:'A Kizh village in the Simi/Malibu hills area at the far western edge of the traditional territory.' },
+  // LA BASIN CORE
+  {n:'Yangna (Yaanga)',c:[34.052,-118.245],d:'The principal Kizh village — located at the confluence of the Los Angeles River at present-day downtown Los Angeles. A major political, cultural, and trade center. The name "Los Angeles" derives from the Spanish name for this area.'},
+  {n:'Chokiishnga',c:[34.002,-118.271],d:'A Kizh village in the south-central Los Angeles Basin area near the site of La Jabonería (the soap factory). Marked on the Johnson map.'},
+  {n:'Nakau\'nga',c:[33.990,-118.200],d:'A Kizh village in the southeastern Los Angeles Basin, near the area of present-day South Gate/Huntington Park.'},
+  {n:'Shevaangna (Shiváanga / Sivanga)',c:[34.090,-118.180],d:'A Kizh village in the San Gabriel Valley area. Name appears on the detailed San Gabriel area village map.'},
+  {n:'Wiichínga',c:[34.060,-118.140],d:'A Kizh village in the San Gabriel Valley. Appears on the detailed Gabrieleño Kizh village map near present-day El Monte area.'},
+  {n:'Pimokangna (Pimocabit)',c:[34.026,-118.183],d:'A Kizh village in the southeastern San Gabriel Valley area.'},
+  // SAN GABRIEL VALLEY DETAIL
+  {n:'Iisatkanga',c:[34.055,-118.090],d:'A Kizh village near the San Gabriel River in the area of present-day Whittier/La Puente. Appears on the detailed San Gabriel area village map.'},
+  {n:'Hóutnga',c:[34.080,-118.050],d:'A Kizh village east of the San Gabriel Mission, in the eastern San Gabriel Valley.'},
+  {n:'Curunga (La Ranchería)',c:[34.010,-118.065],d:'A Kizh village known as "La Ranchería" in Spanish records, near present-day Whittier.'},
+  {n:'Aháarvonga',c:[34.000,-118.010],d:'A Kizh village in the Whittier/eastern San Gabriel Valley area. Appears on the San Gabriel detail map.'},
+  {n:'Qárvut (Sycamore Canyon)',c:[34.025,-117.990],d:'A Kizh village near Sycamore Canyon in the eastern San Gabriel Valley / Whittier Hills area.'},
+  {n:'Sakáanga',c:[33.970,-118.060],d:'A Kizh village near the Los Nietos area in southeastern Los Angeles County. Appears on the San Gabriel detail map near Los Nietos.'},
+  {n:'Huutnga (Amupunga)',c:[33.950,-118.100],d:'A Kizh village in the Downey/Santa Fe Springs area of southeastern Los Angeles County. Annotated as [AMUPUNGA] on the detailed village map.'},
+  // COASTAL
+  {n:'Tibahangna (Tibahagna)',c:[33.771,-118.197],d:'A major Kizh coastal village in the area of present-day Long Beach and San Pedro. An important site for fishing, maritime trade, and coastal activity. Confirmed on multiple historical maps.'},
+  {n:'Pubugna',c:[33.786,-118.118],d:'A Kizh coastal village near present-day Seal Beach/Alamitos Bay on the southern coast of the traditional territory.'},
+  {n:'Suangna',c:[33.736,-118.298],d:'A Kizh village in the coastal area near Redondo Beach/Torrance.'},
+  {n:'Pimungna',c:[33.819,-118.371],d:'A Kizh coastal village near present-day El Segundo/Manhattan Beach.'},
+  {n:'Chowigna',c:[33.762,-118.196],d:'A Kizh village in the south-coastal area, near present-day Long Beach.'},
+  {n:'Hutukngna',c:[33.744,-118.388],d:'A Kizh village on the Palos Verdes Peninsula. An important coastal site with connections to maritime trade and ceremony.'},
+  {n:'Ahaungna',c:[33.760,-118.315],d:'A Kizh village in the coastal area of present-day Torrance/Harbor area.'},
+  {n:'Tsaviingna',c:[33.741,-118.252],d:'A Kizh village near the San Pedro/Long Beach coast.'},
+  {n:'Engnovangna (Engvangna)',c:[33.857,-118.395],d:'A Kizh coastal village in the area near present-day Manhattan Beach/Hawthorne.'},
+  {n:'Saangna',c:[34.018,-118.491],d:'A Kizh village in the Santa Monica coastal area.'},
+  {n:'Lupukangna',c:[33.635,-117.815],d:'A Kizh village in the far southern portion of the territory, near present-day Laguna Beach area.'},
+  {n:'Moyongna',c:[33.580,-117.720],d:'A Kizh village at the southern boundary of the traditional territory, near present-day San Juan Capistrano/Dana Point area.'},
+  // WEST / SANTA MONICA MOUNTAINS
+  {n:'Ahwiingna (\'Ahwiinga)',c:[34.038,-118.781],d:'A Kizh village in the Malibu area along the western coast of the traditional territory.'},
+  {n:'Kuruvungna',c:[34.059,-118.446],d:'A significant Kizh village near present-day West LA/UCLA campus. Site of a sacred spring and ceremonial gathering place. The spring still exists today on the grounds of University High School.'},
+  {n:'Topangna (Topanga)',c:[34.094,-118.601],d:'A Kizh village in the Topanga Canyon area. Listed as Tobizeaunga in the 1909 Mission rancheria appendix. The name Topanga derives from the Kizh place name.'},
+  {n:'Kawengna',c:[34.146,-118.528],d:'A Kizh village in the western San Fernando Valley, near present-day Calabasas/Encino area.'},
+  {n:'Siutcangna (Siutchangna)',c:[34.161,-118.468],d:'A Kizh village in the western San Fernando Valley near present-day Encino/Tarzana.'},
+  // SAN FERNANDO VALLEY
+  {n:'Hahamongna',c:[34.218,-118.156],d:'A Kizh village in the Arroyo Seco/Pasadena foothills. "Hahamongna" means "flowing waters, fruitful valley" in the Kizh language. The name is preserved in Hahamongna Watershed Park.'},
+  {n:'Maungna',c:[34.150,-118.260],d:'A Kizh village in the San Fernando Valley, near present-day Burbank area.'},
+  {n:'Sererongna',c:[34.170,-118.340],d:'A Kizh village in the central San Fernando Valley.'},
+  {n:'Cahuenga',c:[34.133,-118.338],d:'A Kizh village in the Cahuenga Pass area between the San Fernando Valley and the Los Angeles Basin. The name Cahuenga derives from the Kizh place name.'},
+  {n:'Tuhungna (Tujunga)',c:[34.248,-118.303],d:'A Kizh village in the Tujunga/Sunland area at the northern edge of the San Fernando Valley. The name Tujunga derives from the Kizh village name.'},
+  {n:'Momongna',c:[34.270,-118.380],d:'A Kizh village in the northern San Fernando Valley near present-day Sylmar area.'},
+  {n:'Sonowengna',c:[34.276,-118.439],d:'A Kizh village in the northern San Fernando Valley near present-day San Fernando city.'},
+  {n:'Pasekangna',c:[34.302,-118.612],d:'A Kizh village in the northwestern area near present-day Chatsworth/Simi Valley area.'},
+  {n:'Totongna',c:[34.161,-118.714],d:'A Kizh village in the far western area near present-day Thousand Oaks/Westlake Village.'},
+  {n:'Wenot',c:[34.193,-118.541],d:'A Kizh village in the western San Fernando Valley/Chatsworth area.'},
+  {n:'Mohoyngna',c:[34.270,-118.720],d:'A Kizh village at the far northwestern edge of the traditional territory, near the Simi/Conejo region.'},
+  // EASTERN / INLAND EMPIRE
+  {n:'Kukamongna',c:[34.106,-117.593],d:'A Kizh village in the area of present-day Rancho Cucamonga. Listed as Cucamobit in the 1909 Mission rancheria appendix. The name Cucamonga derives from the Kizh village name.'},
+  {n:'Asuksangna',c:[34.109,-117.850],d:'A Kizh village in the eastern San Gabriel Valley, near the foothills.'},
+  {n:'Winingna',c:[34.081,-117.700],d:'A Kizh village in the eastern San Gabriel Valley, near present-day Pomona.'},
+  {n:'Toibiangna',c:[34.040,-117.650],d:'A Kizh village in the eastern portion of the territory, near present-day Ontario area.'},
+  {n:'Huyrungna',c:[34.010,-117.550],d:'A Kizh village in the eastern territory near present-day Chino area.'},
+  {n:'Rasinongna',c:[33.960,-117.500],d:'A Kizh village near present-day Corona/Norco area.'},
+  {n:'Homhoa',c:[34.048,-117.297],d:'A Kizh village at the far eastern edge of the territory, near present-day Riverside.'},
+  {n:'Wa\'atsnga',c:[34.094,-117.420],d:'A Kizh village in the Riverside County portion of the territory, near San Bernardino foothills.'},
+  {n:'Paxauxagna',c:[33.875,-117.560],d:'A Kizh village in the southeastern portion of the territory near the Santa Ana Mountains.'},
+  // PIMU / ISLANDS
+  {n:'Pimu\'gna (Catalina Island)',c:[33.444,-118.497],d:'The principal Kizh settlement at the Isthmus of Catalina Island (Pimu). Used for habitation, ceremony, and as the hub of inter-island and coastal trade. Confirmed on the Johnson/Portolá map.'},
+  // TOYPURINA
+  {n:'Toypurina\'s Village Area',c:[34.069,-117.983],d:'Home area of Toypurina, the revered Kizh spiritual leader and medicine woman who led the 1785 resistance against Mission San Gabriel. A figure of central cultural and historical significance to the Kizh Nation.'},
 ];
 
-const villageMarkers = villages.map(v =>
-  L.marker(v.coords, {icon:villageIcon})
-   .bindPopup(makePopup(v.name, v.desc, 'Village Site'), {className:'kizh-popup', maxWidth:300})
-);
+const villageMarkers = villages.map(v => L.marker(v.c,{icon:vi}).bindPopup(p(v.n,v.d,'Village Site'),{className:'kizh-popup',maxWidth:310}));
 const villageGroup = L.layerGroup(villageMarkers);
 
-// ============================================================
-// LAYER 3: SAN GABRIEL MISSION RANCHERIAS (1909 Appendix)
-// ============================================================
-// These are named rancherias from the 1909 San Gabriel Mission appendix
-// Clustered around the San Gabriel Mission area with approximate dispersal
-const rancheriaIcon = L.divIcon({
-  className:'',
-  html:'<div style="width:8px;height:8px;background:#a0522d;border:1px solid #f5e6c8;border-radius:50%;opacity:0.8;"></div>',
-  iconSize:[8,8], iconAnchor:[4,4]
-});
-
-// Key identifiable rancherias with approximate locations
-const rancherias = [
-  { name:'Jurupe', coords:[33.993,-117.463], desc:'Rancheria "Jurupe" — listed in the 1909 San Gabriel Mission rancheria appendix. Corresponds to the Jurupa Valley area in present-day Riverside County. The Kizh Nation is steward of the sacred Haraonga Oak in this territory.' },
-  { name:'Cucamobit (Cucamonga)', coords:[34.106,-117.593], desc:'Rancheria "Cucamobit" — listed in the 1909 San Gabriel Mission rancheria appendix. Corresponds to the present-day Rancho Cucamonga area.' },
-  { name:'Pimubit (Pimu/Catalina)', coords:[33.444,-118.497], desc:'Rancheria "Pimubit" — listed in the 1909 San Gabriel Mission appendix. Corresponds to Catalina Island (Pimu), confirming the island\'s status as Kizh territory in Mission records.' },
-  { name:'Tobizcaunga (Topanga)', coords:[34.094,-118.601], desc:'Rancheria "Tobizeaunga/Tobizcanga" — listed in the 1909 San Gabriel Mission appendix. Likely corresponds to the Topanga Canyon area.' },
+// ── SAN GABRIEL DETAIL VILLAGES (from detailed street map) ──
+const sgVillages = [
+  {n:'Shiváanga (Sivanga)',c:[34.115,-118.162],d:'A Kizh village in the northern San Gabriel Valley area, near the site of La Misión Vieja (the old mission site).'},
+  {n:'Wiichínga',c:[34.062,-118.148],d:'A Kizh village in the central San Gabriel area, near San Gabriel Blvd.'},
+  {n:'Iisatkanga',c:[34.052,-118.085],d:'A Kizh village near the San Gabriel River. Marked near the Juan Sánchez Home site on the detailed village map.'},
+  {n:'Hóutnga',c:[34.078,-118.062],d:'A Kizh village east of the San Gabriel Mission near present-day Whittier Narrows Dam area.'},
+  {n:'Curunga (La Ranchería)',c:[34.008,-118.058],d:'Known in Spanish records as "La Ranchería." A significant Kizh village near present-day Whittier.'},
+  {n:'Aháarvonga',c:[33.998,-118.018],d:'A Kizh village in the Whittier/eastern San Gabriel Valley area, near Sycamore Canyon.'},
+  {n:'Qárvut',c:[34.022,-117.988],d:'A Kizh village near Sycamore Canyon, east of Whittier.'},
+  {n:'Sakáanga',c:[33.970,-118.060],d:'A Kizh village near the Los Nietos area of southeastern Los Angeles County.'},
+  {n:'Nakáu\'nga',c:[33.982,-118.196],d:'A Kizh village near present-day South Gate, in the southeastern Los Angeles Basin.'},
+  {n:'Huutnga [Amupunga]',c:[33.944,-118.108],d:'A Kizh village in the Downey/Santa Fe Springs area. Annotated as [AMUPUNGA] — likely also recorded as Amupubit in the 1909 Mission rancheria appendix.'},
+  {n:'Chokíishnga',c:[34.002,-118.268],d:'A Kizh village near the site of La Jabonería (the Spanish soap factory). In the southeastern LA Basin.'},
+  {n:'Húuknga',c:[33.925,-118.165],d:'A Kizh village in the Downey/Compton area (marked with uncertainty on the detailed village map).'},
 ];
+const sgMarkers = sgVillages.map(v => L.marker(v.c,{icon:viD}).bindPopup(p(v.n,v.d,'Village Site – San Gabriel Detail Map'),{className:'kizh-popup',maxWidth:310}));
+const sgGroup = L.layerGroup(sgMarkers);
 
-// Also add a cluster marker for the full 114-rancheria list
-const rancheriaMissionCluster = L.circle([34.0967,-118.1086], {
-  radius:12000, color:'#a0522d', weight:1.5, opacity:0.5,
-  fillColor:'#a0522d', fillOpacity:0.08, dashArray:'4,4'
-}).bindPopup(makePopup(
-  '114 San Gabriel Mission Rancherias (1909)',
-  'The 1909 Appendix to records of San Gabriel Mission lists 114 named rancherias (villages) within the territory served by Mission San Gabriel Arcángel. These rancherias document the extensive settlement network of the Kizh Nation across the Los Angeles Basin, San Gabriel Valley, Inland Empire, and surrounding regions. Named rancherias include Jurupe, Cucamobit, Pimubit, and over 110 others. This shaded circle represents the approximate area covered by the mission territory and its associated rancherias.',
-  'Mission Territory / 114 Named Rancherias'
-), {className:'kizh-popup', maxWidth:320});
-
-const rancheriaMarkers = rancherias.map(r =>
-  L.marker(r.coords, {icon:rancheriaIcon})
-   .bindPopup(makePopup(r.name, r.desc, 'Mission Rancheria (1909)'), {className:'kizh-popup', maxWidth:300})
-);
-const rancheriaGroup = L.layerGroup([rancheriaMissionCluster, ...rancheriaMarkers]);
-
-// ============================================================
-// LAYER 4: SACRED & CEREMONIAL SITES
-// ============================================================
-const sacredIcon = L.divIcon({
-  className:'',
-  html:'<div style="width:14px;height:14px;background:#2d6a2d;border:2px solid #a0d4a0;border-radius:2px;transform:rotate(45deg);box-shadow:0 0 6px rgba(45,106,45,0.9);"></div>',
-  iconSize:[14,14], iconAnchor:[7,7]
-});
-
-const sacredSites = [
-  {
-    name:'Haraonga Oak (Palmer Oak / Jurupa Oak)',
-    coords:[33.993,-117.463],
-    desc:'The Haraonga Oak — also known as the Palmer Oak — is a sacred heritage tree of immense cultural significance to the Kizh Nation, located in Jurupa Valley, Riverside County. The Kizh Nation serves as steward of this tree, which stands within the approximately 510-acre Rio Vista master plan development area (Richland Communities). The tree represents the living connection between the Kizh people and their ancestral land in the Riverside County portion of their territory.',
-    tag:'Sacred Heritage Tree — Kizh Stewardship'
-  },
-  {
-    name:'Kuruvungna Spring (Sacred Spring)',
-    coords:[34.0575,-118.4475],
-    desc:'A sacred spring within the Kuruvungna village site, now located on the grounds of University High School in West Los Angeles. This living spring has spiritual and cultural significance to the Kizh Nation and is one of the few intact natural sacred water sites within the traditional territory.',
-    tag:'Sacred Spring / Ceremonial Site'
-  },
+// ── MISSION RANCHERIAS ──────────────────────────────────────
+const riIcon = L.divIcon({className:'',html:'<div style="width:7px;height:7px;background:#a0522d;border:1px solid #f5e6c8;border-radius:50%;opacity:0.75;"></div>',iconSize:[7,7],iconAnchor:[3,3]});
+const missionTerritory = L.circle([34.0967,-118.1086],{radius:13000,color:'#a0522d',weight:1.5,opacity:0.4,fillColor:'#a0522d',fillOpacity:0.06,dashArray:'4,4'})
+  .bindPopup(p('114 San Gabriel Mission Rancherias (1909 Appendix)','The 1909 Appendix to San Gabriel Mission records lists 114 named rancherias (villages) within the mission\'s territory. These documents confirm the extensive settlement network of the Kizh Nation across the Los Angeles Basin, San Gabriel Valley, Inland Empire, and surrounding areas. Named rancherias include Jurupe, Cucamobit, Pimubit, Tobizcaunga, and 110+ others.','1909 Mission Records — 114 Named Rancherias'),{className:'kizh-popup',maxWidth:320});
+const rKey = [
+  {n:'Jurupe (Rancheria)',c:[33.993,-117.463],d:'Listed as "Jurupe" in the 1909 San Gabriel Mission rancheria appendix. Corresponds to the Jurupa Valley area, Riverside County. The Kizh Nation is steward of the sacred Haraonga Oak within this territory.'},
+  {n:'Cucamobit (Cucamonga)',c:[34.106,-117.593],d:'Listed as "Cucamobit" in the 1909 appendix. Corresponds to present-day Rancho Cucamonga. The place name Cucamonga derives directly from this rancheria name.'},
+  {n:'Pimubit (Catalina Island)',c:[33.436,-118.490],d:'Listed as "Pimubit" in the 1909 appendix — confirming Catalina Island (Pimu) as Kizh territory in Mission records.'},
+  {n:'Tobizcaunga (Topanga)',c:[34.094,-118.601],d:'Listed as "Tobizeaunga/Tobizcanga" in the 1909 appendix. Corresponds to the Topanga Canyon area.'},
 ];
+const rancheriaMarkers = rKey.map(r => L.marker(r.c,{icon:riIcon}).bindPopup(p(r.n,r.d,'Mission Rancheria — 1909 Appendix'),{className:'kizh-popup',maxWidth:300}));
+const rancheriaGroup = L.layerGroup([missionTerritory,...rancheriaMarkers]);
 
-const sacredMarkers = sacredSites.map(s =>
-  L.marker(s.coords, {icon:sacredIcon})
-   .bindPopup(makePopup(s.name, s.desc, s.tag), {className:'kizh-popup', maxWidth:310})
-);
+// ── SACRED SITES ────────────────────────────────────────────
+const si = L.divIcon({className:'',html:'<div style="width:14px;height:14px;background:#2d6a2d;border:2px solid #a0d4a0;border-radius:2px;transform:rotate(45deg);box-shadow:0 0 6px rgba(45,106,45,0.9);"></div>',iconSize:[14,14],iconAnchor:[7,7]});
+const sacred = [
+  {n:'Haraonga Oak (Palmer Oak / Jurupa Oak)',c:[33.993,-117.463],d:'The Haraonga Oak — also known as the Palmer Oak — is a sacred heritage tree of great cultural significance to the Kizh Nation in Jurupa Valley, Riverside County. The Kizh Nation serves as steward of this tree, which stands within the approximately 510-acre Rio Vista master plan development area (Richland Communities).',t:'Sacred Heritage Tree — Kizh Stewardship'},
+  {n:'Kuruvungna Spring (Sacred Spring)',c:[34.0575,-118.4475],d:'A sacred spring within the Kuruvungna village site, now within the grounds of University High School in West Los Angeles. One of the few intact natural sacred water sites within the traditional territory.',t:'Sacred Spring / Ceremonial Site'},
+];
+const sacredMarkers = sacred.map(s => L.marker(s.c,{icon:si}).bindPopup(p(s.n,s.d,s.t),{className:'kizh-popup',maxWidth:310}));
 const sacredGroup = L.layerGroup(sacredMarkers);
 
-// ============================================================
-// LAYER 5: MISSION / GENEALOGICAL RECORDS
-// ============================================================
-const missionIcon = L.divIcon({
-  className:'',
-  html:'<div style="width:15px;height:15px;background:#8b2222;border:2px solid #f5c6c6;border-radius:2px;box-shadow:0 0 6px rgba(139,34,34,0.8);display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;line-height:1;">✝</div>',
-  iconSize:[15,15], iconAnchor:[7,7]
-});
-
+// ── MISSIONS ────────────────────────────────────────────────
+const mi2 = L.divIcon({className:'',html:'<div style="width:15px;height:15px;background:#8b2222;border:2px solid #f5c6c6;border-radius:2px;box-shadow:0 0 6px rgba(139,34,34,0.8);display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;line-height:1;">✝</div>',iconSize:[15,15],iconAnchor:[7,7]});
 const missions = [
-  {
-    name:'Mission San Gabriel Arcángel',
-    coords:[34.0967,-118.1086],
-    desc:'Established 1771. The mission\'s baptismal registers document thousands of Kizh tribal members by name, home village, and family relationships — constituting critical genealogical records for the Kizh Nation. Baptismal records identify tribal members and the specific rancherias (villages) they came from. The 1909 appendix to mission records lists 114 named Kizh rancherias. Site of Toypurina\'s 1785 resistance. The mission served as a forced labor institution that missionized the Kizh people of the Los Angeles Basin.',
-    tag:'Mission / Genealogical Records'
-  },
-  {
-    name:'Mission San Fernando Rey de España',
-    coords:[34.2819,-118.4711],
-    desc:'Established 1797. Located within Kizh traditional territory in the San Fernando Valley. Mission records contain baptismal and genealogical documentation of Kizh tribal members from the northern and western portions of the traditional territory.',
-    tag:'Mission / Genealogical Records'
-  },
+  {n:'Mission San Gabriel Arcángel',c:[34.0967,-118.1086],d:'Established 1771. Baptismal registers document thousands of Kizh tribal members by name, home village, and genealogy. The 1909 appendix to mission records lists 114 named Kizh rancherias. Site of Toypurina\'s 1785 resistance. Central to the genealogical documentation of the Kizh Nation.',t:'Mission — Genealogical Records (1771–)'},
+  {n:'Mission San Fernando Rey de España',c:[34.2819,-118.4711],d:'Established 1797. Located within Kizh traditional territory in the San Fernando Valley. Mission records contain baptismal and genealogical documentation of Kizh tribal members from the northern territory.',t:'Mission — Genealogical Records (1797–)'},
+  {n:'La Misión Vieja (Old Mission Site)',c:[34.113,-118.163],d:'The original site of Mission San Gabriel before it was relocated. Marked on the detailed San Gabriel Valley village map.',t:'Historical Mission Site'},
+  {n:'La Jabonería (Spanish Soap Factory)',c:[34.002,-118.271],d:'Site of the Spanish colonial soap factory, noted on the detailed Kizh village map near the village of Chokíishnga.',t:'Historical Colonial Site'},
+  {n:'Pío Pico Mansion',c:[33.985,-118.032],d:'The site of the Pío Pico Mansion, marked on the detailed San Gabriel Valley village map near the village of Curunga.',t:'Historical Site'},
 ];
-
-const missionMarkers = missions.map(m =>
-  L.marker(m.coords, {icon:missionIcon})
-   .bindPopup(makePopup(m.name, m.desc, m.tag), {className:'kizh-popup', maxWidth:310})
-);
+const missionMarkers = missions.map(m => L.marker(m.c,{icon:mi2}).bindPopup(p(m.n,m.d,m.t),{className:'kizh-popup',maxWidth:310}));
 const missionGroup = L.layerGroup(missionMarkers);
 
-// ============================================================
-// LAYER 6: TRADE ROUTES
-// ============================================================
-const routeStyle = { color:'#4a6fa5', weight:3, opacity:0.65, dashArray:'8,6' };
-const coastRoute = L.polyline([
-  [34.038,-118.781],[34.004,-118.497],[33.985,-118.465],[33.953,-118.424],
-  [33.835,-118.338],[33.771,-118.197],[33.620,-117.929],[33.515,-117.740],[33.430,-117.618]
-], routeStyle).bindPopup(makePopup('Coastal Trade Route','The coastal corridor used by the Kizh Nation for inter-village trade, travel, and communication. The Kizh were skilled mariners who traded with Channel Island communities and coastal peoples along the entire Southern California coast.','Trade Route'),{className:'kizh-popup'});
+// ── TRADE ROUTES ────────────────────────────────────────────
+const rs = {color:'#4a6fa5',weight:3,opacity:0.65,dashArray:'8,6'};
+const tradeGroup = L.layerGroup([
+  L.polyline([[34.038,-118.781],[34.004,-118.497],[33.985,-118.465],[33.953,-118.424],[33.835,-118.338],[33.771,-118.197],[33.620,-117.929],[33.515,-117.740],[33.430,-117.618]],rs)
+   .bindPopup(p('Coastal Trade Route','The coastal corridor used by the Kizh Nation for inter-village trade, travel, and communication from Malibu to south of present-day Orange County.','Trade Route'),{className:'kizh-popup'}),
+  L.polyline([[34.052,-118.245],[34.096,-118.107],[34.069,-117.983],[34.100,-117.700],[33.993,-117.463]],rs)
+   .bindPopup(p('Inland Trade Corridor','Inland route connecting LA Basin villages with interior settlements extending into Riverside County Kizh territory.','Trade Route'),{className:'kizh-popup'}),
+  L.polyline([[33.750,-118.260],[33.444,-118.497],[33.243,-119.506]],{...rs,dashArray:'4,8'})
+   .bindPopup(p('Maritime Route — Channel Islands','The maritime corridor connecting mainland Kizh communities with Pimu (Catalina Island) and San Nicolas Island. The Kizh were expert seafarers who navigated the islands in tomol (plank canoes).','Maritime Trade Route'),{className:'kizh-popup'}),
+]);
 
-const inlandRoute = L.polyline([
-  [34.052,-118.245],[34.096,-118.107],[34.069,-117.983],[34.100,-117.700],[33.993,-117.463]
-], routeStyle).bindPopup(makePopup('Inland Trade Corridor','Inland route connecting the Los Angeles Basin villages with interior settlements, extending eastward into the Riverside County portion of Kizh territory.','Trade Route'),{className:'kizh-popup'});
-
-const islandRoute = L.polyline([
-  [33.750,-118.260],[33.444,-118.497],[33.243,-119.506]
-], {...routeStyle, dashArray:'4,8'}).bindPopup(makePopup('Maritime Route — Islands','The maritime route connecting mainland Kizh communities with Pimu (Catalina Island) and San Nicolas Island. The Kizh were expert seafarers who navigated the Channel Islands in tomol (plank canoes).','Maritime Trade Route'),{className:'kizh-popup'});
-
-const tradeGroup = L.layerGroup([coastRoute, inlandRoute, islandRoute]);
-
-// ============================================================
-// LAYER 7: ACTIVE CEQA CONSULTATIONS (placeholder)
-// ============================================================
+// ── PLACEHOLDER LAYERS ──────────────────────────────────────
 const ceqaGroup = L.layerGroup();
-
-// ============================================================
-// LAYER 8: SACRED LANDS FILE SITES (placeholder)
-// ============================================================
 const sacredLandsGroup = L.layerGroup();
 
-// ============================================================
-// ADD DEFAULT LAYERS
-// ============================================================
+// ── INIT VISIBLE LAYERS ────────────────────────────────────
 territoryGroup.addTo(map);
 villageGroup.addTo(map);
 sacredGroup.addTo(map);
 missionGroup.addTo(map);
 
-// ============================================================
-// LAYER TOGGLE CONTROLS
-// ============================================================
+// ── TOGGLES ────────────────────────────────────────────────
 function bindToggle(id, layer) {
   const chk = document.getElementById(id);
   if (!chk) return;
@@ -359,9 +324,9 @@ function bindToggle(id, layer) {
     this.checked ? layer.addTo(map) : map.removeLayer(layer);
   });
 }
-
 bindToggle('chk-territory', territoryGroup);
 bindToggle('chk-villages', villageGroup);
+bindToggle('chk-sg-detail', sgGroup);
 bindToggle('chk-rancherias', rancheriaGroup);
 bindToggle('chk-sacred', sacredGroup);
 bindToggle('chk-mission', missionGroup);

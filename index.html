@@ -108,6 +108,10 @@
         <input type="checkbox" id="chk-sacred-lands">
         <label for="chk-sacred-lands"><span class="layer-swatch" style="background:#c44d00;"></span>Sacred Lands File Sites</label>
       </div>
+      <div class="layer-control">
+        <input type="checkbox" id="chk-genealogy">
+        <label for="chk-genealogy"><span class="layer-swatch" style="background:#7b3fa0;"></span>Genealogy — Chairman Salas Lineage</label>
+      </div>
     </div>
 
     <div class="sidebar-section">
@@ -156,17 +160,45 @@ function p(title, body, tag) {
 }
 
 // ── TERRITORY ──────────────────────────────────────────────
-// Based on Bean & Smith 1978 Smithsonian map — confirmed territory
+// Based on Bean & Smith 1978 Smithsonian map — with Pacific Palisades correction
 const mainCoords = [
-  [34.420,-118.650],[34.480,-118.400],[34.420,-118.150],[34.390,-117.900],
-  [34.300,-117.550],[34.070,-117.250],[33.900,-117.300],[33.730,-117.230],
-  [33.580,-117.650],[33.430,-117.720],[33.430,-118.000],[33.580,-118.100],
-  [33.740,-118.260],[33.750,-118.420],[33.870,-118.410],[34.000,-118.530],
-  [34.035,-118.780],[34.200,-118.800],[34.420,-118.650]
+  // Start NW — includes Malibu coast and Pacific Palisades
+  [34.035,-118.780], // Point Dume / Malibu coast
+  [34.043,-118.720], // Malibu
+  [34.052,-118.660], // Pacific Palisades area — CORRECTED to include full Pacific Palisades
+  [34.050,-118.580], // Santa Monica hills
+  [34.042,-118.530], // Brentwood / Getty area
+  [34.110,-118.600], // Santa Monica Mtns NW slope
+  [34.200,-118.800], // Thousand Oaks / Conejo area
+  [34.420,-118.650], // Simi Valley fringe
+  [34.480,-118.400], // Chatsworth / N. San Fernando
+  [34.420,-118.150], // Sylmar / N. foothills
+  [34.390,-117.900], // Pasadena foothills
+  [34.300,-117.550], // San Bernardino foothills
+  [34.070,-117.250], // Riverside area
+  [33.900,-117.300], // Corona
+  [33.730,-117.230], // South OC inland
+  [33.580,-117.650], // Laguna Beach/Dana Point coast
+  [33.430,-117.720], // San Clemente area
+  [33.430,-118.000], // San Juan Capistrano coast
+  [33.620,-118.050], // Huntington Beach coast
+  [33.740,-118.260], // Long Beach / San Pedro
+  [33.750,-118.420], // Palos Verdes
+  [33.870,-118.410], // Redondo Beach
+  [34.000,-118.530], // Santa Monica coast
+  [34.035,-118.780], // back to Malibu / Point Dume
 ];
 const ts = {color:'#c8862a',weight:2.5,opacity:0.9,fillColor:'#c8862a',fillOpacity:0.12,dashArray:'6,4'};
-const tMain = L.polygon(mainCoords,ts).bindPopup(p('Kizh Nation Traditional Territory','The traditional ancestral territory of the Gabrieleno Band of Mission Indians – Kizh Nation. Based on Bean &amp; Smith (1978) Smithsonian Handbook of North American Indians, Vol. 8. Encompasses the Los Angeles Basin, San Fernando Valley, San Gabriel Valley, portions of the Inland Empire, the Southern California coast, and the Channel Islands including Catalina (Pimu) and San Nicolas Island.','Source: Bean &amp; Smith 1978 / Smithsonian'),{className:'kizh-popup'});
-const tCat = L.polygon([[33.480,-118.600],[33.530,-118.480],[33.450,-118.380],[33.390,-118.470],[33.350,-118.570],[33.400,-118.640],[33.480,-118.600]],ts).bindPopup(p('Pimu (Santa Catalina Island)','Known as Pimu in the Kizh language. A major site of Kizh habitation, trade, and ceremony. Confirmed Kizh territory in multiple historical and ethnographic sources.','Kizh Island Territory'),{className:'kizh-popup'});
+const tMain = L.polygon(mainCoords,ts).bindPopup(p('Kizh Nation Traditional Territory','The traditional ancestral territory of the Gabrieleno Band of Mission Indians – Kizh Nation. Based on Bean &amp; Smith (1978) Smithsonian Handbook of North American Indians, Vol. 8. Encompasses the Los Angeles Basin, San Fernando Valley, San Gabriel Valley, Pacific Palisades, Malibu, the Inland Empire foothills, the Southern California coast, and the Channel Islands including Catalina (Pimu) and San Nicolas Island.','Source: Bean &amp; Smith 1978 / Smithsonian'),{className:'kizh-popup'});
+// Full Catalina Island — corrected polygon tracing the island outline
+const tCat = L.polygon([
+  [33.504,-118.597],[33.516,-118.571],[33.525,-118.545],[33.521,-118.516],
+  [33.507,-118.497],[33.492,-118.476],[33.480,-118.456],[33.470,-118.435],
+  [33.452,-118.412],[33.434,-118.393],[33.406,-118.402],[33.384,-118.435],
+  [33.355,-118.474],[33.345,-118.510],[33.352,-118.543],[33.369,-118.568],
+  [33.392,-118.594],[33.416,-118.617],[33.441,-118.626],[33.464,-118.622],
+  [33.483,-118.613],[33.504,-118.597]
+],ts).bindPopup(p('Pimu (Santa Catalina Island)','Known as Pimu in the Kizh language. A major site of Kizh habitation, trade, and ceremony. The entire island is Kizh ancestral territory, confirmed in multiple historical, ethnographic, and mission sources.','Kizh Island Territory — Full Island'),{className:'kizh-popup'});
 const tSN = L.circle([33.243,-119.506],{radius:5500,...ts}).bindPopup(p('San Nicolas Island','Within Kizh traditional territory. Home of the historical "Lone Woman of San Nicolas Island," whose people were Kizh-related.','Kizh Island Territory'),{className:'kizh-popup'});
 const tSC = L.circle([32.905,-118.488],{radius:4500,...ts}).bindPopup(p('San Clemente Island','Within the range of Kizh maritime territory and activity.','Kizh Island Territory'),{className:'kizh-popup'});
 const territoryGroup = L.layerGroup([tMain,tCat,tSN,tSC]);
@@ -305,6 +337,60 @@ const tradeGroup = L.layerGroup([
    .bindPopup(p('Maritime Route — Channel Islands','The maritime corridor connecting mainland Kizh communities with Pimu (Catalina Island) and San Nicolas Island. The Kizh were expert seafarers who navigated the islands in tomol (plank canoes).','Maritime Trade Route'),{className:'kizh-popup'}),
 ]);
 
+// ── GENEALOGY LAYER — Chairman Andrew Salas Lineal Descent ──
+// Source: Lorraine Escobar, CG/NAL, "The Kizh Gabrieleño Lineage of Andrew Salas," 2010/2018
+// Villages documented in Chairman Salas's genealogical lineage report and Mission San Gabriel records
+const genealogyIcon = L.divIcon({
+  className:'',
+  html:'<div style="width:14px;height:14px;background:#7b3fa0;border:2px solid #d4aff5;border-radius:50%;box-shadow:0 0 7px rgba(123,63,160,0.9);display:flex;align-items:center;justify-content:center;font-size:8px;color:#fff;">🧬</div>',
+  iconSize:[14,14], iconAnchor:[7,7]
+});
+
+const genealogyVillages = [
+  {
+    n:'Atongai / Tamet — Ancestor Village',
+    c:[34.078,-118.068],
+    d:'<strong>Maria Momicubibam</strong> — direct ancestor of Chairman Andrew Salas — is documented as originating from the village of <strong>Atongai/Tamet</strong>. Source: Lorraine Escobar, CG/NAL, "The Kizh Gabrieleño Lineage of Andrew Salas" (2010, rev. 2018). Verified against Mission San Gabriel baptismal records.',
+    t:'Ancestral Village — Chairman Salas Lineage'
+  },
+  {
+    n:'Tameobit / Najayabit — Ancestor Village',
+    c:[34.055,-118.092],
+    d:'<strong>Palajai</strong> — husband of Maria Momicubibam, direct ancestor of Chairman Andrew Salas — is documented as originating from the villages of <strong>Tameobit</strong> and <strong>Najayabit</strong>. Both appear in the 1909 San Gabriel Mission rancheria appendix. Source: Lorraine Escobar, CG/NAL (2010, rev. 2018).',
+    t:'Ancestral Village — Chairman Salas Lineage'
+  },
+  {
+    n:'Sibapet — Ancestor Village (Nicolas Joseph & Joaquin Joseph)',
+    c:[34.048,-118.108],
+    d:'<strong>Nicolas Joseph</strong> and his son <strong>Joaquin Joseph (aka Gradias)</strong> — direct ancestors of Chairman Andrew Salas — are documented as originating from the village of <strong>Sibapet</strong>. Nicolas Joseph married Augustina Maria at Mission San Gabriel on September 27, 1771 (Marriage Record M008). Source: Mission San Gabriel marriage records; Early California Population Project; Lorraine Escobar, CG/NAL (2010, rev. 2018).',
+    t:'Ancestral Village — Chairman Salas Lineage'
+  },
+  {
+    n:'Jujubit / Juyubit — Ancestor Village (Maria Candelaria)',
+    c:[34.062,-118.132],
+    d:'<strong>Maria Candelaria</strong> — wife of Nicolas Joseph, direct ancestor of Chairman Andrew Salas — is documented as originating from the village of <strong>Jujubit</strong> (also recorded as Juyubit/Juybit). Listed in the 1909 San Gabriel Mission rancheria appendix. Nicolas Joseph\'s origin also recorded as Juyubit in marriage records. Source: Mission San Gabriel records; Early California Population Project; Lorraine Escobar, CG/NAL (2010, rev. 2018).',
+    t:'Ancestral Village — Chairman Salas Lineage'
+  },
+];
+
+const genealogyMarkers = genealogyVillages.map(v =>
+  L.marker(v.c, {icon:genealogyIcon})
+   .bindPopup(p(v.n, v.d, v.t), {className:'kizh-popup', maxWidth:330})
+);
+
+// Mission San Gabriel reference marker for genealogy layer
+const genealogyMissionRef = L.circle([34.0967,-118.1086], {
+  radius:800,
+  color:'#7b3fa0', weight:2, opacity:0.7,
+  fillColor:'#7b3fa0', fillOpacity:0.1
+}).bindPopup(p(
+  'Mission San Gabriel — Genealogical Records for Chairman Salas Lineage',
+  'The baptismal and marriage records of Mission San Gabriel document the direct ancestors of Chairman Andrew Salas. Key records include: Marriage Record M008 — Nicolas Joseph (from Juyubit) &amp; Augustina Maria (from Juybit), September 27, 1771. These records establish Chairman Salas\'s lineage meeting the 25 CFR 83.7(e) evidentiary requirements for federal acknowledgment as a descendant of the historic tribe at Mission San Gabriel.<br><br>Report: Lorraine Escobar, CG/NAL, <em>"The Kizh Gabrieleño Lineage of Andrew Salas"</em> (July 15, 2010; revised June 7, 2018). Certified Lineage Specialist/Native American Lineages.',
+  'Genealogical Records — Chairman Salas'
+), {className:'kizh-popup', maxWidth:340});
+
+const genealogyGroup = L.layerGroup([...genealogyMarkers, genealogyMissionRef]);
+
 // ── PLACEHOLDER LAYERS ──────────────────────────────────────
 const ceqaGroup = L.layerGroup();
 const sacredLandsGroup = L.layerGroup();
@@ -333,6 +419,7 @@ bindToggle('chk-mission', missionGroup);
 bindToggle('chk-trade', tradeGroup);
 bindToggle('chk-ceqa', ceqaGroup);
 bindToggle('chk-sacred-lands', sacredLandsGroup);
+bindToggle('chk-genealogy', genealogyGroup);
 
 </script>
 </body>

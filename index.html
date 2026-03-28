@@ -7,271 +7,112 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Georgia', serif; background: #1a1208; color: #f5e6c8; height: 100vh; display: flex; flex-direction: column; }
 
-    body {
-      font-family: 'Georgia', serif;
-      background: #1a1208;
-      color: #f5e6c8;
-      height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* HEADER */
     header {
       background: linear-gradient(135deg, #2c1a06, #4a2c0a);
       border-bottom: 3px solid #c8862a;
-      padding: 12px 20px;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      z-index: 1000;
-      flex-shrink: 0;
+      padding: 10px 18px;
+      display: flex; align-items: center; gap: 14px;
+      z-index: 1000; flex-shrink: 0;
     }
-    header .logo-placeholder {
-      width: 52px; height: 52px;
-      background: #c8862a;
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 22px;
-      flex-shrink: 0;
-    }
-    header h1 {
-      font-size: 1.25rem;
-      color: #f5e6c8;
-      line-height: 1.3;
-    }
-    header h1 span {
-      display: block;
-      font-size: 0.75rem;
-      color: #c8862a;
-      font-style: italic;
-      font-family: sans-serif;
-      margin-top: 2px;
-    }
+    header img.logo { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; border: 2px solid #c8862a; flex-shrink: 0; }
+    header h1 { font-size: 1.15rem; color: #f5e6c8; line-height: 1.3; }
+    header h1 span { display: block; font-size: 0.72rem; color: #c8862a; font-style: italic; font-family: sans-serif; margin-top: 2px; }
 
-    /* MAIN LAYOUT */
-    .main {
-      display: flex;
-      flex: 1;
-      overflow: hidden;
-    }
+    .main { display: flex; flex: 1; overflow: hidden; }
 
-    /* SIDEBAR */
     .sidebar {
-      width: 300px;
-      background: #1e1408;
-      border-right: 2px solid #4a2c0a;
-      overflow-y: auto;
-      flex-shrink: 0;
-      display: flex;
-      flex-direction: column;
+      width: 290px; background: #1e1408; border-right: 2px solid #4a2c0a;
+      overflow-y: auto; flex-shrink: 0; display: flex; flex-direction: column;
     }
-    .sidebar-section {
-      padding: 14px 16px;
-      border-bottom: 1px solid #3a2008;
-    }
-    .sidebar-section h3 {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      color: #c8862a;
-      margin-bottom: 10px;
-      font-family: sans-serif;
-    }
-    .sidebar-section p {
-      font-size: 0.78rem;
-      color: #d4b896;
-      line-height: 1.6;
-    }
+    .sidebar-section { padding: 12px 14px; border-bottom: 1px solid #3a2008; }
+    .sidebar-section h3 { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 1.5px; color: #c8862a; margin-bottom: 8px; font-family: sans-serif; }
+    .sidebar-section p { font-size: 0.76rem; color: #d4b896; line-height: 1.6; }
 
-    /* LAYER CONTROLS */
-    .layer-control {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 7px 0;
-      cursor: pointer;
-    }
-    .layer-control input[type="checkbox"] {
-      width: 16px; height: 16px;
-      accent-color: #c8862a;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .layer-control label {
-      font-size: 0.82rem;
-      color: #f0d9b5;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-family: sans-serif;
-    }
-    .layer-swatch {
-      width: 14px; height: 14px;
-      border-radius: 3px;
-      flex-shrink: 0;
-      border: 1px solid rgba(255,255,255,0.2);
-    }
+    .layer-control { display: flex; align-items: center; gap: 9px; padding: 6px 0; cursor: pointer; }
+    .layer-control input[type="checkbox"] { width: 15px; height: 15px; accent-color: #c8862a; cursor: pointer; flex-shrink: 0; }
+    .layer-control label { font-size: 0.8rem; color: #f0d9b5; cursor: pointer; display: flex; align-items: center; gap: 7px; font-family: sans-serif; }
+    .layer-swatch { width: 13px; height: 13px; border-radius: 3px; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.2); }
 
-    /* CONTACT */
-    .contact-block {
-      font-size: 0.72rem;
-      color: #a08060;
-      line-height: 1.8;
-      font-family: sans-serif;
-    }
-    .contact-block a {
-      color: #c8862a;
-      text-decoration: none;
-    }
+    .contact-block { font-size: 0.7rem; color: #a08060; line-height: 1.9; font-family: sans-serif; }
+    .contact-block a { color: #c8862a; text-decoration: none; }
     .contact-block a:hover { text-decoration: underline; }
 
-    /* MAP */
-    #map {
-      flex: 1;
-      z-index: 1;
-    }
+    #map { flex: 1; z-index: 1; }
 
-    /* POPUP STYLES */
-    .kizh-popup .leaflet-popup-content-wrapper {
-      background: #2c1a06;
-      border: 2px solid #c8862a;
-      border-radius: 8px;
-      color: #f5e6c8;
-    }
-    .kizh-popup .leaflet-popup-tip {
-      background: #c8862a;
-    }
-    .popup-title {
-      font-size: 1rem;
-      font-weight: bold;
-      color: #c8862a;
-      margin-bottom: 6px;
-      font-family: 'Georgia', serif;
-    }
-    .popup-body {
-      font-size: 0.82rem;
-      color: #d4b896;
-      line-height: 1.5;
-      font-family: sans-serif;
-    }
-    .popup-tag {
-      display: inline-block;
-      margin-top: 6px;
-      padding: 2px 8px;
-      background: #4a2c0a;
-      border-radius: 10px;
-      font-size: 0.68rem;
-      color: #c8862a;
-      font-family: sans-serif;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
+    .popup-title { font-size: 0.95rem; font-weight: bold; color: #c8862a; margin-bottom: 5px; font-family: 'Georgia', serif; }
+    .popup-body { font-size: 0.8rem; color: #d4b896; line-height: 1.5; font-family: sans-serif; max-width: 260px; }
+    .popup-tag { display: inline-block; margin-top: 5px; padding: 2px 7px; background: #4a2c0a; border-radius: 10px; font-size: 0.65rem; color: #c8862a; font-family: sans-serif; text-transform: uppercase; letter-spacing: 0.5px; }
 
-    /* FOOTER */
-    footer {
-      background: #150e04;
-      border-top: 1px solid #3a2008;
-      padding: 6px 20px;
-      font-size: 0.68rem;
-      color: #7a5c3a;
-      text-align: center;
-      font-family: sans-serif;
-      flex-shrink: 0;
-    }
+    .kizh-popup .leaflet-popup-content-wrapper { background: #2c1a06; border: 2px solid #c8862a; border-radius: 8px; color: #f5e6c8; }
+    .kizh-popup .leaflet-popup-tip { background: #c8862a; }
 
-    /* MOBILE */
+    footer { background: #150e04; border-top: 1px solid #3a2008; padding: 5px 18px; font-size: 0.66rem; color: #7a5c3a; text-align: center; font-family: sans-serif; flex-shrink: 0; }
+
     @media (max-width: 700px) {
       .main { flex-direction: column; }
-      .sidebar { width: 100%; max-height: 220px; border-right: none; border-bottom: 2px solid #4a2c0a; }
-      header h1 { font-size: 1rem; }
+      .sidebar { width: 100%; max-height: 200px; border-right: none; border-bottom: 2px solid #4a2c0a; }
+      header h1 { font-size: 0.95rem; }
     }
   </style>
 </head>
 <body>
 
 <header>
-  <div class="logo-placeholder">⚖️</div>
+  <img src="kizh-logo.jpg" alt="Kizh Nation Logo" class="logo" onerror="this.style.display='none'">
   <h1>
     Gabrieleno Band of Mission Indians – Kizh Nation
-    <span>Ancestral Territory &amp; Cultural Resource Map</span>
+    <span>Ancestral Territory &amp; Cultural Resource Map | For CEQA / Section 106 Consultation</span>
   </h1>
 </header>
 
 <div class="main">
-
-  <!-- SIDEBAR -->
   <div class="sidebar">
 
     <div class="sidebar-section">
-      <p>The Kizh Nation has inhabited the Los Angeles Basin since time immemorial. This map documents our ancestral territory, village sites, sacred places, and ongoing cultural resource stewardship.</p>
+      <p>The Kizh Nation has inhabited the Los Angeles Basin since time immemorial. This map documents our ancestral territory, village sites, sacred places, and active cultural resource stewardship.</p>
     </div>
 
     <div class="sidebar-section">
       <h3>Map Layers</h3>
-
       <div class="layer-control">
         <input type="checkbox" id="chk-territory" checked>
-        <label for="chk-territory">
-          <span class="layer-swatch" style="background: rgba(200,134,42,0.35); border-color:#c8862a;"></span>
-          Traditional Territory
-        </label>
+        <label for="chk-territory"><span class="layer-swatch" style="background:rgba(200,134,42,0.3);border-color:#c8862a;"></span>Traditional Territory</label>
       </div>
-
       <div class="layer-control">
         <input type="checkbox" id="chk-villages" checked>
-        <label for="chk-villages">
-          <span class="layer-swatch" style="background:#8B4513;"></span>
-          Historical Village Sites
-        </label>
+        <label for="chk-villages"><span class="layer-swatch" style="background:#8B4513;"></span>Historical Village Sites</label>
       </div>
-
+      <div class="layer-control">
+        <input type="checkbox" id="chk-rancherias">
+        <label for="chk-rancherias"><span class="layer-swatch" style="background:#a0522d;"></span>San Gabriel Mission Rancherias</label>
+      </div>
       <div class="layer-control">
         <input type="checkbox" id="chk-sacred" checked>
-        <label for="chk-sacred">
-          <span class="layer-swatch" style="background:#2d6a2d;"></span>
-          Sacred &amp; Ceremonial Sites
-        </label>
+        <label for="chk-sacred"><span class="layer-swatch" style="background:#2d6a2d;"></span>Sacred &amp; Ceremonial Sites</label>
       </div>
-
       <div class="layer-control">
         <input type="checkbox" id="chk-mission" checked>
-        <label for="chk-mission">
-          <span class="layer-swatch" style="background:#8b2222;"></span>
-          Mission / Baptismal Records
-        </label>
+        <label for="chk-mission"><span class="layer-swatch" style="background:#8b2222;"></span>Mission / Genealogical Records</label>
       </div>
-
       <div class="layer-control">
         <input type="checkbox" id="chk-trade">
-        <label for="chk-trade">
-          <span class="layer-swatch" style="background:#4a6fa5;"></span>
-          Trade Routes
-        </label>
+        <label for="chk-trade"><span class="layer-swatch" style="background:#4a6fa5;"></span>Trade Routes</label>
       </div>
-
       <div class="layer-control">
         <input type="checkbox" id="chk-ceqa">
-        <label for="chk-ceqa">
-          <span class="layer-swatch" style="background:#6a3d9a;"></span>
-          Active CEQA Consultations
-        </label>
+        <label for="chk-ceqa"><span class="layer-swatch" style="background:#6a3d9a;"></span>Active CEQA Consultations</label>
       </div>
-
       <div class="layer-control">
         <input type="checkbox" id="chk-sacred-lands">
-        <label for="chk-sacred-lands">
-          <span class="layer-swatch" style="background:#c44d00;"></span>
-          Sacred Lands File Sites
-        </label>
+        <label for="chk-sacred-lands"><span class="layer-swatch" style="background:#c44d00;"></span>Sacred Lands File Sites</label>
       </div>
     </div>
 
     <div class="sidebar-section">
-      <h3>For CEQA &amp; Section 106 Use</h3>
-      <p>This map is intended for use in AB 52, SB 18, AB 130, Section 106 NHPA, and related consultations to illustrate the Kizh Nation's relevant geographic area and cultural resource interests.</p>
+      <h3>Sources</h3>
+      <p style="font-size:0.7rem;">Village data: Bernice Johnston, <em>California's Gabrieleno Indians</em>; Johnston 1778 map; 1909 San Gabriel Mission Rancheria Appendix; Portolá Expedition records.</p>
     </div>
 
     <div class="sidebar-section">
@@ -288,344 +129,245 @@
     </div>
 
     <div class="sidebar-section">
-      <p style="font-size:0.7rem; color:#7a5c3a; font-family:sans-serif;">Data is continuously updated. For site-specific consultation inquiries, contact General Counsel directly.</p>
+      <p style="font-size:0.68rem;color:#7a5c3a;font-family:sans-serif;">For use in AB 52, SB 18, AB 130, Section 106 NHPA consultation. Data continuously updated.</p>
     </div>
 
-  </div><!-- /sidebar -->
+  </div>
 
-  <!-- MAP -->
   <div id="map"></div>
-
-</div><!-- /main -->
+</div>
 
 <footer>
-  Gabrieleno Band of Mission Indians – Kizh Nation &nbsp;|&nbsp;
-  For CEQA / Section 106 consultation use &nbsp;|&nbsp;
-  Map data © OpenStreetMap contributors &nbsp;|&nbsp;
+  Gabrieleno Band of Mission Indians – Kizh Nation &nbsp;|&nbsp; CEQA / Section 106 Consultation Tool &nbsp;|&nbsp;
+  Map © OpenStreetMap contributors &nbsp;|&nbsp;
   <a href="mailto:kara@grant-law.net" style="color:#c8862a;">kara@grant-law.net</a>
 </footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-
 // ============================================================
 // MAP INIT
 // ============================================================
-const map = L.map('map', {
-  center: [34.05, -118.25],
-  zoom: 9,
-  zoomControl: true
-});
-
+const map = L.map('map', { center: [34.05, -118.25], zoom: 9 });
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-  attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+  attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
   maxZoom: 19
 }).addTo(map);
 
-// ============================================================
-// HELPER: popup builder
-// ============================================================
 function makePopup(title, body, tag) {
-  return `<div class="popup-title">${title}</div>
-          <div class="popup-body">${body}</div>
-          ${tag ? `<div><span class="popup-tag">${tag}</span></div>` : ''}`;
+  return `<div class="popup-title">${title}</div><div class="popup-body">${body}</div>${tag ? `<div><span class="popup-tag">${tag}</span></div>` : ''}`;
 }
 
 // ============================================================
-// LAYER 1: TRADITIONAL TERRITORY POLYGON
+// LAYER 1: TRADITIONAL TERRITORY
 // ============================================================
-// Approximate Kizh traditional territory — LA Basin, coastal, islands
-const territoryCoords = [
-  // Mainland — rough clockwise from Malibu
-  [34.035, -118.780], // Malibu/Point Dume
-  [34.110, -118.600], // Topanga/Santa Monica Mtns NW
-  [34.300, -118.650], // Simi Valley / Chatsworth area
-  [34.380, -118.450], // San Fernando Valley N
-  [34.420, -118.200], // Sylmar / San Gabriel Mtns W
-  [34.390, -117.900], // Pasadena foothills
-  [34.300, -117.650], // San Bernardino foothills W
-  [34.070, -117.300], // Riverside / Jurupa Valley
-  [33.780, -117.250], // Corona area
-  [33.620, -117.680], // South OC / RSM
-  [33.450, -117.720], // San Clemente area
-  [33.430, -118.000], // San Juan Capistrano coast
-  [33.620, -118.050], // Huntington Beach
-  [33.770, -118.200], // Long Beach / San Pedro
-  [33.750, -118.400], // Palos Verdes Peninsula
-  [33.870, -118.410], // Redondo Beach
-  [34.035, -118.780], // back to Malibu
+const mainlandCoords = [
+  [34.035,-118.780],[34.110,-118.600],[34.300,-118.650],[34.380,-118.450],
+  [34.420,-118.200],[34.390,-117.900],[34.300,-117.650],[34.070,-117.300],
+  [33.780,-117.250],[33.620,-117.680],[33.450,-117.720],[33.430,-118.000],
+  [33.620,-118.050],[33.770,-118.200],[33.750,-118.400],[33.870,-118.410],
+  [34.035,-118.780]
 ];
+const catalinaCoords = [[33.480,-118.600],[33.530,-118.480],[33.450,-118.380],[33.390,-118.470],[33.350,-118.570],[33.400,-118.640],[33.480,-118.600]];
 
-const territoryLayer = L.polygon(territoryCoords, {
-  color: '#c8862a',
-  weight: 2.5,
-  opacity: 0.9,
-  fillColor: '#c8862a',
-  fillOpacity: 0.12,
-  dashArray: '6,4'
-}).bindPopup(makePopup(
-  'Kizh Nation Traditional Territory',
-  'The traditional ancestral territory of the Gabrieleno Band of Mission Indians – Kizh Nation encompasses the Los Angeles Basin, coastal areas from Malibu to the south coast of Orange County, inland to the San Gabriel and San Bernardino Mountain foothills, and extends to the Channel Islands including Catalina (Pimu) and San Nicolas Island.',
-  'Traditional Territory'
-), {className: 'kizh-popup'}).addTo(map);
-
-// Catalina Island
-const catalinaCoords = [
-  [33.480, -118.600],
-  [33.530, -118.480],
-  [33.450, -118.380],
-  [33.390, -118.470],
-  [33.350, -118.570],
-  [33.400, -118.640],
-  [33.480, -118.600],
-];
-const catalinaLayer = L.polygon(catalinaCoords, {
-  color: '#c8862a', weight: 2, opacity: 0.9,
-  fillColor: '#c8862a', fillOpacity: 0.2
-}).bindPopup(makePopup(
-  'Pimu (Catalina Island)',
-  'Santa Catalina Island, known as Pimu in the Kizh language, is part of the traditional territory and cultural homeland of the Kizh Nation. The island was an important site for trade, ceremony, and habitation.',
-  'Kizh Island Territory'
-), {className: 'kizh-popup'}).addTo(map);
-
-// San Nicolas Island
-const sanNicolasLayer = L.circle([33.243, -119.506], {
-  radius: 5000,
-  color: '#c8862a', weight: 2, opacity: 0.9,
-  fillColor: '#c8862a', fillOpacity: 0.2
-}).bindPopup(makePopup(
-  'San Nicolas Island',
-  'San Nicolas Island is within the traditional territory of the Kizh Nation. It is notably associated with the historical Juana Maria (the "Lone Woman of San Nicolas Island"), whose people were related to the Kizh/Gabrielino of the mainland.',
-  'Kizh Island Territory'
-), {className: 'kizh-popup'}).addTo(map);
-
-const territoryGroup = L.layerGroup([territoryLayer, catalinaLayer, sanNicolasLayer]);
+const territoryStyle = { color:'#c8862a', weight:2.5, opacity:0.9, fillColor:'#c8862a', fillOpacity:0.12, dashArray:'6,4' };
+const t1 = L.polygon(mainlandCoords, territoryStyle).bindPopup(makePopup('Kizh Nation Traditional Territory','The traditional ancestral territory of the Gabrieleno Band of Mission Indians – Kizh Nation encompassing the Los Angeles Basin, coastal areas, San Gabriel/San Bernardino mountain foothills, and the Channel Islands.','Traditional Territory'),{className:'kizh-popup'});
+const t2 = L.polygon(catalinaCoords, territoryStyle).bindPopup(makePopup('Pimu (Santa Catalina Island)','Known as Pimu in the Kizh language. An important site for trade, ceremony, and habitation. Part of the traditional Kizh homeland.','Kizh Island Territory'),{className:'kizh-popup'});
+const t3 = L.circle([33.243,-119.506],{radius:5000,...territoryStyle}).bindPopup(makePopup('San Nicolas Island','Within the traditional territory of the Kizh Nation. Associated with the historical Lone Woman of San Nicolas Island.','Kizh Island Territory'),{className:'kizh-popup'});
+const t4 = L.circle([32.905,-118.488],{radius:4000,...territoryStyle}).bindPopup(makePopup('San Clemente Island','The southernmost of the Channel Islands within the range of Kizh maritime activity and territory.','Kizh Island Territory'),{className:'kizh-popup'});
+const territoryGroup = L.layerGroup([t1,t2,t3,t4]);
 
 // ============================================================
-// LAYER 2: VILLAGE SITES
+// LAYER 2: VILLAGE SITES (from Johnston map + Portolá records)
 // ============================================================
 const villageIcon = L.divIcon({
-  className: '',
-  html: '<div style="width:14px;height:14px;background:#8B4513;border:2px solid #f5e6c8;border-radius:50%;box-shadow:0 0 6px rgba(139,69,19,0.8);"></div>',
-  iconSize: [14,14],
-  iconAnchor: [7,7]
+  className:'',
+  html:'<div style="width:12px;height:12px;background:#8B4513;border:2px solid #f5e6c8;border-radius:50%;box-shadow:0 0 5px rgba(139,69,19,0.9);"></div>',
+  iconSize:[12,12], iconAnchor:[6,6]
 });
 
 const villages = [
-  {
-    name: 'Yaanga',
-    coords: [34.052, -118.245],
-    desc: 'One of the largest and most important Kizh villages, located near the confluence of the Los Angeles River. The site of present-day downtown Los Angeles. A major center of Kizh political and cultural life.',
-    tag: 'Village Site'
-  },
-  {
-    name: 'Tibahanga',
-    coords: [33.771, -118.197],
-    desc: 'A major Kizh coastal village in the area of present-day Long Beach and San Pedro. An important site for fishing, trade, and maritime activity.',
-    tag: 'Village Site'
-  },
-  {
-    name: 'Ahwiinga',
-    coords: [34.038, -118.781],
-    desc: 'A Kizh village in the Malibu area, along the coast in the western portion of the traditional territory.',
-    tag: 'Village Site'
-  },
-  {
-    name: 'Kuruvungna (Ranchería de la Junta)',
-    coords: [34.059, -118.446],
-    desc: 'A significant Kizh village near present-day West Los Angeles / UCLA campus. The site of a sacred spring and ceremonial gathering place. Now within University High School grounds; a living spring still exists on the site.',
-    tag: 'Village Site'
-  },
-  {
-    name: 'Povuu-nga',
-    coords: [33.743, -118.388],
-    desc: 'A Kizh village on the Palos Verdes Peninsula, an important coastal site with connections to maritime trade and ceremonial life.',
-    tag: 'Village Site'
-  },
-  {
-    name: 'Isthmus / Pimu (Catalina)',
-    coords: [33.444, -118.497],
-    desc: 'The Isthmus area of Catalina Island (Pimu) was a principal Kizh settlement on the island, used for habitation, ceremony, and as a hub for inter-island and coastal trade.',
-    tag: 'Village Site – Pimu (Catalina)'
-  },
-  {
-    name: 'San Gabriel Mission Area Village',
-    coords: [34.096, -118.107],
-    desc: 'The area surrounding Mission San Gabriel Arcángel (established 1771) was the site of Kizh villages whose inhabitants were missionized. Baptismal records from the mission document the names, home villages, and genealogical lines of Kizh tribal members.',
-    tag: 'Village Site / Mission Area'
-  },
-  {
-    name: 'Toypurina Village Area',
-    coords: [34.069, -117.983],
-    desc: 'The home area of Toypurina, the revered Kizh spiritual leader and medicine woman who led a resistance against the Spanish mission in 1785. A figure of central cultural and historical significance to the Kizh Nation.',
-    tag: 'Village Site – Toypurina'
-  },
+  { name:'Yangna (Yaanga)', coords:[34.052,-118.245], desc:'The principal Kizh village — located near the confluence of the Los Angeles River at the site of present-day downtown Los Angeles. A major political, cultural, and trading center of Kizh life. The name "Los Angeles" derives from the Spanish name for this settlement area.' },
+  { name:'Kuruvungna', coords:[34.059,-118.446], desc:'A significant Kizh village near present-day West Los Angeles / UCLA campus. Site of a sacred spring and ceremonial gathering place. The spring still exists today on the grounds of University High School.' },
+  { name:'Tibahangna', coords:[33.771,-118.197], desc:'A major Kizh coastal village in the area of present-day Long Beach and San Pedro. Important site for fishing, maritime trade, and coastal activity.' },
+  { name:'Hahamongna', coords:[34.218,-118.156], desc:'A Kizh village in the Arroyo Seco / Pasadena foothills area, at the base of the San Gabriel Mountains. The name Hahamongna means "flowing waters, fruitful valley" in the Kizh language.' },
+  { name:'Kukamongna', coords:[34.106,-117.593], desc:'A Kizh village in the area of present-day Rancho Cucamonga, in the eastern portion of the traditional territory at the base of the San Gabriel Mountains.' },
+  { name:'Cahuenga', coords:[34.133,-118.338], desc:'A Kizh village in the Cahuenga Pass area of the Santa Monica Mountains, between the San Fernando Valley and the Los Angeles Basin.' },
+  { name:'Topanga', coords:[34.094,-118.601], desc:'A Kizh village in the Topanga Canyon area. The name Topanga (Tobischanga) appears in historical records and the 1909 San Gabriel Mission rancheria list.' },
+  { name:'Pubugna', coords:[33.786,-118.118], desc:'A Kizh coastal village in the area near present-day Seal Beach / Alamitos Bay. An important site on the southern coast of the traditional territory.' },
+  { name:'Suangna', coords:[33.736,-118.298], desc:'A Kizh village in the coastal area near Redondo Beach / Torrance, along the southern portion of the traditional territory.' },
+  { name:'Ahwiingna (Awingna)', coords:[34.038,-118.781], desc:'A Kizh village in the Malibu area along the western coast of the traditional territory.' },
+  { name:'Hutukngna', coords:[33.744,-118.388], desc:'A Kizh village on the Palos Verdes Peninsula, an important coastal site with connections to maritime trade and ceremony.' },
+  { name:'Isthmus / Pimu\'gna (Catalina)', coords:[33.444,-118.497], desc:'The principal Kizh settlement at the Isthmus of Catalina Island (Pimu), used for habitation, ceremony, and as a hub for inter-island and coastal trade.' },
+  { name:'Toypurina Village Area', coords:[34.069,-117.983], desc:'Home area of Toypurina, the revered Kizh spiritual leader and medicine woman who led the 1785 resistance against the Spanish mission. A figure of central cultural and historical significance to the Kizh Nation.' },
+  { name:'Engva (Engvangna)', coords:[33.987,-118.463], desc:'A Kizh village near the coast in the Santa Monica area.' },
+  { name:'Chowigna', coords:[34.177,-118.452], desc:'A Kizh village in the San Fernando Valley area.' },
+  { name:'Sibagna', coords:[34.081,-118.013], desc:'A Kizh village in the San Gabriel Valley area near the mission.' },
+  { name:'Pimungna', coords:[33.819,-118.371], desc:'A Kizh village in the coastal area near present-day El Segundo / Manhattan Beach.' },
+  { name:'Ashuukshanga', coords:[34.073,-118.307], desc:'A Kizh village in the central Los Angeles area.' },
+  { name:'Sonowengna', coords:[34.276,-118.439], desc:'A Kizh village in the northern San Fernando Valley area.' },
+  { name:'Wenot', coords:[34.193,-118.541], desc:'A Kizh village in the western San Fernando Valley / Chatsworth area.' },
+  { name:'Mohoyngna', coords:[34.161,-118.714], desc:'A Kizh village in the Simi/Malibu hills area at the far western edge of the traditional territory.' },
 ];
 
-const villageMarkers = villages.map(v => {
-  return L.marker(v.coords, {icon: villageIcon})
-    .bindPopup(makePopup(v.name, v.desc, v.tag), {className: 'kizh-popup', maxWidth: 280});
-});
-const villageGroup = L.layerGroup(villageMarkers).addTo(map);
+const villageMarkers = villages.map(v =>
+  L.marker(v.coords, {icon:villageIcon})
+   .bindPopup(makePopup(v.name, v.desc, 'Village Site'), {className:'kizh-popup', maxWidth:300})
+);
+const villageGroup = L.layerGroup(villageMarkers);
 
 // ============================================================
-// LAYER 3: SACRED & CEREMONIAL SITES
+// LAYER 3: SAN GABRIEL MISSION RANCHERIAS (1909 Appendix)
+// ============================================================
+// These are named rancherias from the 1909 San Gabriel Mission appendix
+// Clustered around the San Gabriel Mission area with approximate dispersal
+const rancheriaIcon = L.divIcon({
+  className:'',
+  html:'<div style="width:8px;height:8px;background:#a0522d;border:1px solid #f5e6c8;border-radius:50%;opacity:0.8;"></div>',
+  iconSize:[8,8], iconAnchor:[4,4]
+});
+
+// Key identifiable rancherias with approximate locations
+const rancherias = [
+  { name:'Jurupe', coords:[33.993,-117.463], desc:'Rancheria "Jurupe" — listed in the 1909 San Gabriel Mission rancheria appendix. Corresponds to the Jurupa Valley area in present-day Riverside County. The Kizh Nation is steward of the sacred Haraonga Oak in this territory.' },
+  { name:'Cucamobit (Cucamonga)', coords:[34.106,-117.593], desc:'Rancheria "Cucamobit" — listed in the 1909 San Gabriel Mission rancheria appendix. Corresponds to the present-day Rancho Cucamonga area.' },
+  { name:'Pimubit (Pimu/Catalina)', coords:[33.444,-118.497], desc:'Rancheria "Pimubit" — listed in the 1909 San Gabriel Mission appendix. Corresponds to Catalina Island (Pimu), confirming the island\'s status as Kizh territory in Mission records.' },
+  { name:'Tobizcaunga (Topanga)', coords:[34.094,-118.601], desc:'Rancheria "Tobizeaunga/Tobizcanga" — listed in the 1909 San Gabriel Mission appendix. Likely corresponds to the Topanga Canyon area.' },
+];
+
+// Also add a cluster marker for the full 114-rancheria list
+const rancheriaMissionCluster = L.circle([34.0967,-118.1086], {
+  radius:12000, color:'#a0522d', weight:1.5, opacity:0.5,
+  fillColor:'#a0522d', fillOpacity:0.08, dashArray:'4,4'
+}).bindPopup(makePopup(
+  '114 San Gabriel Mission Rancherias (1909)',
+  'The 1909 Appendix to records of San Gabriel Mission lists 114 named rancherias (villages) within the territory served by Mission San Gabriel Arcángel. These rancherias document the extensive settlement network of the Kizh Nation across the Los Angeles Basin, San Gabriel Valley, Inland Empire, and surrounding regions. Named rancherias include Jurupe, Cucamobit, Pimubit, and over 110 others. This shaded circle represents the approximate area covered by the mission territory and its associated rancherias.',
+  'Mission Territory / 114 Named Rancherias'
+), {className:'kizh-popup', maxWidth:320});
+
+const rancheriaMarkers = rancherias.map(r =>
+  L.marker(r.coords, {icon:rancheriaIcon})
+   .bindPopup(makePopup(r.name, r.desc, 'Mission Rancheria (1909)'), {className:'kizh-popup', maxWidth:300})
+);
+const rancheriaGroup = L.layerGroup([rancheriaMissionCluster, ...rancheriaMarkers]);
+
+// ============================================================
+// LAYER 4: SACRED & CEREMONIAL SITES
 // ============================================================
 const sacredIcon = L.divIcon({
-  className: '',
-  html: '<div style="width:16px;height:16px;background:#2d6a2d;border:2px solid #a0d4a0;border-radius:3px;transform:rotate(45deg);box-shadow:0 0 6px rgba(45,106,45,0.8);"></div>',
-  iconSize: [16,16],
-  iconAnchor: [8,8]
+  className:'',
+  html:'<div style="width:14px;height:14px;background:#2d6a2d;border:2px solid #a0d4a0;border-radius:2px;transform:rotate(45deg);box-shadow:0 0 6px rgba(45,106,45,0.9);"></div>',
+  iconSize:[14,14], iconAnchor:[7,7]
 });
 
 const sacredSites = [
   {
-    name: 'Haraonga Oak (Palmer Oak / Jurupa Oak)',
-    coords: [33.993, -117.463],
-    desc: 'The Haraonga Oak — also known as the Palmer Oak — is a sacred heritage tree of immense cultural significance to the Kizh Nation, located in Jurupa Valley, Riverside County. The Kizh Nation serves as steward of this tree, which stands within the approximately 510-acre Rio Vista master plan development area (Richland Communities). The tree represents the living connection between the Kizh people and their ancestral land in the Riverside County portion of their territory.',
-    tag: 'Sacred Heritage Tree'
+    name:'Haraonga Oak (Palmer Oak / Jurupa Oak)',
+    coords:[33.993,-117.463],
+    desc:'The Haraonga Oak — also known as the Palmer Oak — is a sacred heritage tree of immense cultural significance to the Kizh Nation, located in Jurupa Valley, Riverside County. The Kizh Nation serves as steward of this tree, which stands within the approximately 510-acre Rio Vista master plan development area (Richland Communities). The tree represents the living connection between the Kizh people and their ancestral land in the Riverside County portion of their territory.',
+    tag:'Sacred Heritage Tree — Kizh Stewardship'
   },
   {
-    name: 'Kuruvungna Spring (Sacred Spring)',
-    coords: [34.0575, -118.4475],
-    desc: 'A sacred spring within the Kuruvungna village site, now located on the grounds of University High School in West Los Angeles. This living spring has spiritual and cultural significance to the Kizh Nation and is one of the few intact natural sacred water sites within the traditional territory.',
-    tag: 'Sacred Spring / Ceremonial Site'
+    name:'Kuruvungna Spring (Sacred Spring)',
+    coords:[34.0575,-118.4475],
+    desc:'A sacred spring within the Kuruvungna village site, now located on the grounds of University High School in West Los Angeles. This living spring has spiritual and cultural significance to the Kizh Nation and is one of the few intact natural sacred water sites within the traditional territory.',
+    tag:'Sacred Spring / Ceremonial Site'
   },
 ];
 
-const sacredMarkers = sacredSites.map(s => {
-  return L.marker(s.coords, {icon: sacredIcon})
-    .bindPopup(makePopup(s.name, s.desc, s.tag), {className: 'kizh-popup', maxWidth: 300});
-});
-const sacredGroup = L.layerGroup(sacredMarkers).addTo(map);
+const sacredMarkers = sacredSites.map(s =>
+  L.marker(s.coords, {icon:sacredIcon})
+   .bindPopup(makePopup(s.name, s.desc, s.tag), {className:'kizh-popup', maxWidth:310})
+);
+const sacredGroup = L.layerGroup(sacredMarkers);
 
 // ============================================================
-// LAYER 4: MISSION / BAPTISMAL RECORDS
+// LAYER 5: MISSION / GENEALOGICAL RECORDS
 // ============================================================
 const missionIcon = L.divIcon({
-  className: '',
-  html: '<div style="width:16px;height:16px;background:#8b2222;border:2px solid #f5c6c6;border-radius:2px;box-shadow:0 0 6px rgba(139,34,34,0.8);display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;">✝</div>',
-  iconSize: [16,16],
-  iconAnchor: [8,8]
+  className:'',
+  html:'<div style="width:15px;height:15px;background:#8b2222;border:2px solid #f5c6c6;border-radius:2px;box-shadow:0 0 6px rgba(139,34,34,0.8);display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;line-height:1;">✝</div>',
+  iconSize:[15,15], iconAnchor:[7,7]
 });
 
 const missions = [
   {
-    name: 'Mission San Gabriel Arcángel',
-    coords: [34.0967, -118.1086],
-    desc: 'Established 1771 by the Spanish Franciscans. The mission\'s baptismal registers document thousands of Kizh tribal members by name, home village, and family relationships, constituting critical genealogical and historical records for the Kizh Nation\'s federal acknowledgment process. The mission was built on and among Kizh village sites. Toypurina, the Kizh spiritual leader, led a resistance against the mission in 1785.',
-    tag: 'Mission / Genealogical Records'
+    name:'Mission San Gabriel Arcángel',
+    coords:[34.0967,-118.1086],
+    desc:'Established 1771. The mission\'s baptismal registers document thousands of Kizh tribal members by name, home village, and family relationships — constituting critical genealogical records for the Kizh Nation. Baptismal records identify tribal members and the specific rancherias (villages) they came from. The 1909 appendix to mission records lists 114 named Kizh rancherias. Site of Toypurina\'s 1785 resistance. The mission served as a forced labor institution that missionized the Kizh people of the Los Angeles Basin.',
+    tag:'Mission / Genealogical Records'
   },
   {
-    name: 'Mission San Fernando Rey de España',
-    coords: [34.2819, -118.4711],
-    desc: 'Established 1797. Located within Kizh traditional territory in the San Fernando Valley. Mission records contain baptismal and genealogical documentation of Kizh tribal members from the northern portions of the traditional territory.',
-    tag: 'Mission / Genealogical Records'
+    name:'Mission San Fernando Rey de España',
+    coords:[34.2819,-118.4711],
+    desc:'Established 1797. Located within Kizh traditional territory in the San Fernando Valley. Mission records contain baptismal and genealogical documentation of Kizh tribal members from the northern and western portions of the traditional territory.',
+    tag:'Mission / Genealogical Records'
   },
 ];
 
-const missionMarkers = missions.map(m => {
-  return L.marker(m.coords, {icon: missionIcon})
-    .bindPopup(makePopup(m.name, m.desc, m.tag), {className: 'kizh-popup', maxWidth: 300});
-});
-const missionGroup = L.layerGroup(missionMarkers).addTo(map);
+const missionMarkers = missions.map(m =>
+  L.marker(m.coords, {icon:missionIcon})
+   .bindPopup(makePopup(m.name, m.desc, m.tag), {className:'kizh-popup', maxWidth:310})
+);
+const missionGroup = L.layerGroup(missionMarkers);
 
 // ============================================================
-// LAYER 5: TRADE ROUTES (placeholder)
+// LAYER 6: TRADE ROUTES
 // ============================================================
-const coastalRoute = L.polyline([
-  [34.038, -118.781], // Malibu
-  [34.004, -118.497], // Santa Monica
-  [33.985, -118.465], // Venice
-  [33.953, -118.424], // El Segundo
-  [33.835, -118.338], // Torrance coast
-  [33.771, -118.197], // San Pedro / Long Beach
-  [33.620, -117.929], // Seal Beach
-  [33.515, -117.740], // Laguna Beach
-  [33.430, -117.618], // San Clemente
-], {
-  color: '#4a6fa5',
-  weight: 3,
-  opacity: 0.7,
-  dashArray: '8,6'
-}).bindPopup(makePopup(
-  'Coastal Trade Route',
-  'Approximate route of the coastal trade corridor used by the Kizh Nation and neighboring peoples for inter-village trade, travel, and communication. The Kizh were known as skilled mariners who traded with Channel Island communities and coastal peoples as far as San Diego.',
-  'Trade Route'
-), {className: 'kizh-popup'});
+const routeStyle = { color:'#4a6fa5', weight:3, opacity:0.65, dashArray:'8,6' };
+const coastRoute = L.polyline([
+  [34.038,-118.781],[34.004,-118.497],[33.985,-118.465],[33.953,-118.424],
+  [33.835,-118.338],[33.771,-118.197],[33.620,-117.929],[33.515,-117.740],[33.430,-117.618]
+], routeStyle).bindPopup(makePopup('Coastal Trade Route','The coastal corridor used by the Kizh Nation for inter-village trade, travel, and communication. The Kizh were skilled mariners who traded with Channel Island communities and coastal peoples along the entire Southern California coast.','Trade Route'),{className:'kizh-popup'});
 
 const inlandRoute = L.polyline([
-  [34.052, -118.245], // Yaanga (LA)
-  [34.096, -118.107], // San Gabriel
-  [34.069, -117.983], // Toypurina area
-  [34.100, -117.700], // Pomona
-  [33.993, -117.463], // Jurupa Valley / Haraonga Oak
-], {
-  color: '#4a6fa5',
-  weight: 3,
-  opacity: 0.6,
-  dashArray: '8,6'
-}).bindPopup(makePopup(
-  'Inland Trade Corridor',
-  'Approximate inland trade route connecting the coastal basin villages with interior settlements, extending eastward into the Riverside County portion of Kizh territory.',
-  'Trade Route'
-), {className: 'kizh-popup'});
+  [34.052,-118.245],[34.096,-118.107],[34.069,-117.983],[34.100,-117.700],[33.993,-117.463]
+], routeStyle).bindPopup(makePopup('Inland Trade Corridor','Inland route connecting the Los Angeles Basin villages with interior settlements, extending eastward into the Riverside County portion of Kizh territory.','Trade Route'),{className:'kizh-popup'});
 
-const tradeGroup = L.layerGroup([coastalRoute, inlandRoute]);
+const islandRoute = L.polyline([
+  [33.750,-118.260],[33.444,-118.497],[33.243,-119.506]
+], {...routeStyle, dashArray:'4,8'}).bindPopup(makePopup('Maritime Route — Islands','The maritime route connecting mainland Kizh communities with Pimu (Catalina Island) and San Nicolas Island. The Kizh were expert seafarers who navigated the Channel Islands in tomol (plank canoes).','Maritime Trade Route'),{className:'kizh-popup'});
+
+const tradeGroup = L.layerGroup([coastRoute, inlandRoute, islandRoute]);
 
 // ============================================================
-// LAYER 6: ACTIVE CEQA CONSULTATIONS (placeholder)
+// LAYER 7: ACTIVE CEQA CONSULTATIONS (placeholder)
 // ============================================================
-const ceqaGroup = L.layerGroup(); // populated dynamically
-const ceqaNote = L.popup({className: 'kizh-popup'})
-  .setLatLng([34.05, -118.25])
-  .setContent(makePopup(
-    'Active CEQA Consultations',
-    'This layer is updated periodically to reflect active AB 52, SB 18, AB 130, and Section 106 consultation projects. For current consultation information, contact General Counsel.',
-    'Live Data'
-  ));
+const ceqaGroup = L.layerGroup();
 
 // ============================================================
-// LAYER 7: SACRED LANDS FILE SITES (placeholder)
+// LAYER 8: SACRED LANDS FILE SITES (placeholder)
 // ============================================================
-const sacredLandsGroup = L.layerGroup(); // populated as data is added
+const sacredLandsGroup = L.layerGroup();
 
 // ============================================================
-// LAYER TOGGLE CONTROLS
-// ============================================================
-function bindToggle(checkboxId, layer, onAdd) {
-  const chk = document.getElementById(checkboxId);
-  if (!chk) return;
-  chk.addEventListener('change', function() {
-    if (this.checked) {
-      layer.addTo(map);
-      if (onAdd) onAdd();
-    } else {
-      map.removeLayer(layer);
-    }
-  });
-  // Sync initial state
-  if (!chk.checked) map.removeLayer(layer);
-}
-
-bindToggle('chk-territory', territoryGroup);
-bindToggle('chk-villages', villageGroup);
-bindToggle('chk-sacred', sacredGroup);
-bindToggle('chk-mission', missionGroup);
-bindToggle('chk-trade', tradeGroup);
-bindToggle('chk-ceqa', ceqaGroup, () => {
-  map.openPopup(ceqaNote);
-  setTimeout(() => map.closePopup(ceqaNote), 4000);
-});
-bindToggle('chk-sacred-lands', sacredLandsGroup);
-
-// ============================================================
-// ADD LAYER GROUPS TO MAP (initial state per checkboxes)
+// ADD DEFAULT LAYERS
 // ============================================================
 territoryGroup.addTo(map);
 villageGroup.addTo(map);
 sacredGroup.addTo(map);
 missionGroup.addTo(map);
+
+// ============================================================
+// LAYER TOGGLE CONTROLS
+// ============================================================
+function bindToggle(id, layer) {
+  const chk = document.getElementById(id);
+  if (!chk) return;
+  if (!chk.checked) map.removeLayer(layer);
+  chk.addEventListener('change', function() {
+    this.checked ? layer.addTo(map) : map.removeLayer(layer);
+  });
+}
+
+bindToggle('chk-territory', territoryGroup);
+bindToggle('chk-villages', villageGroup);
+bindToggle('chk-rancherias', rancheriaGroup);
+bindToggle('chk-sacred', sacredGroup);
+bindToggle('chk-mission', missionGroup);
+bindToggle('chk-trade', tradeGroup);
+bindToggle('chk-ceqa', ceqaGroup);
+bindToggle('chk-sacred-lands', sacredLandsGroup);
 
 </script>
 </body>

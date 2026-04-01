@@ -198,8 +198,16 @@ const tCat = L.polygon([
   [33.355,-118.474],[33.345,-118.510],[33.352,-118.543],[33.369,-118.568],
   [33.392,-118.594],[33.416,-118.617],[33.441,-118.626],[33.464,-118.622],
   [33.483,-118.613],[33.504,-118.597]
-],ts).bindPopup(p('Pimu (Santa Catalina Island)','Known as Pimu in the Kizh language. A major site of Kizh habitation, trade, and ceremony. The entire island is Kizh ancestral territory, confirmed in multiple historical, ethnographic, and mission sources.','Kizh Island Territory — Full Island'),{className:'kizh-popup'});
-const tSN = L.circle([33.243,-119.506],{radius:5500,...ts}).bindPopup(p('San Nicolas Island','Within Kizh traditional territory. Home of the historical "Lone Woman of San Nicolas Island," whose people were Kizh-related.','Kizh Island Territory'),{className:'kizh-popup'});
+],ts).bindPopup(p(
+  'Pimugna / Pimu — Santa Catalina Island',
+  'Known historically in the Kizh language as <strong>Pimugna</strong> or <strong>Pimu</strong>, Santa Catalina Island was a key part of Kizh territory and a hub for trade, commerce, and ceremony. The Kizh were skilled mariners who inhabited the island and surrounding waters for over 7,000 years. The island is confirmed Kizh ancestral territory in multiple historical, ethnographic, and mission sources.',
+  'Kizh Island Territory — Pimugna / Pimu'
+),{className:'kizh-popup'});
+const tSN = L.circle([33.243,-119.506],{radius:5500,...ts}).bindPopup(p(
+  'Haraasnga — San Nicolas Island',
+  'Known as <strong>Haraasnga</strong> in the Kizh language, San Nicolas Island was within Kizh traditional territory. The island was home to the Nicoleño people, who are culturally linked to the Kizh and Gabrielino population. It is associated with the historical "Lone Woman of San Nicolas Island," whose people were related to the Kizh of the mainland.',
+  'Kizh Island Territory — Haraasnga'
+),{className:'kizh-popup'});
 const tSC = L.circle([32.905,-118.488],{radius:4500,...ts}).bindPopup(p('San Clemente Island','Within the range of Kizh maritime territory and activity.','Kizh Island Territory'),{className:'kizh-popup'});
 const territoryGroup = L.layerGroup([tMain,tCat,tSN,tSC]);
 
@@ -308,7 +316,7 @@ const rancheriaGroup = L.layerGroup([missionTerritory,...rancheriaMarkers]);
 // ── SACRED SITES ────────────────────────────────────────────
 const si = L.divIcon({className:'',html:'<div style="width:14px;height:14px;background:#2d6a2d;border:2px solid #a0d4a0;border-radius:2px;transform:rotate(45deg);box-shadow:0 0 6px rgba(45,106,45,0.9);"></div>',iconSize:[14,14],iconAnchor:[7,7]});
 const sacred = [
-  {n:'Haraonga Oak (Palmer Oak / Jurupa Oak)',c:[33.993,-117.463],d:'The Haraonga Oak — also known as the Palmer Oak — is a sacred heritage tree of great cultural significance to the Kizh Nation in Jurupa Valley, Riverside County. The Kizh Nation serves as steward of this tree, which stands within the approximately 510-acre Rio Vista master plan development area (Richland Communities).',t:'Sacred Heritage Tree — Kizh Stewardship'},
+  {n:'Hurungna Oak — Jurupa Oak / Palmer Oak (Quercus palmeri)',c:[33.993,-117.463],d:'The Hurungna Oak — also known as the Jurupa Oak or Palmer Oak (Quercus palmeri) — is estimated to be over 13,000 years old, making it one of the oldest known living organisms on Earth, dating back to the Ice Age. Located in Jurupa Valley, Riverside County. In 2024, the City of Jurupa Valley approved permanent preservation of the oak as part of the Rio Vista Specific Plan and formally partnered with the Gabrieleno Band of Mission Indians – Kizh Nation, designating 500 acres of surrounding land to the Kizh Nation as official stewards for permanent preservation. Source: City of Jurupa Valley (jurupavalley.org).',t:'Sacred Living Heritage Tree — Official Kizh Nation Stewardship (500 acres)'},
   {n:'Kuruvungna Spring (Sacred Spring)',c:[34.0575,-118.4475],d:'A sacred spring within the Kuruvungna village site, now within the grounds of University High School in West Los Angeles. One of the few intact natural sacred water sites within the traditional territory.',t:'Sacred Spring / Ceremonial Site'},
 ];
 const sacredMarkers = sacred.map(s => L.marker(s.c,{icon:si}).bindPopup(p(s.n,s.d,s.t),{className:'kizh-popup',maxWidth:310}));
